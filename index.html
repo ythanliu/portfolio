@@ -142,7 +142,7 @@
   .facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--rule)}
   .facts li:first-child{border-top:0;padding-top:0}
   .facts .org{grid-column:1/-1;font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:500;line-height:1.15;text-transform:uppercase;color:var(--cream);letter-spacing:-.005em}
-  .facts .role{color:var(--red);font-size:clamp(.98rem,1.2vw,1.1rem);text-transform:uppercase;letter-spacing:.01em}
+  .facts .role{color:#a9a8a1;font-size:clamp(.98rem,1.2vw,1.1rem);text-transform:uppercase;letter-spacing:.01em}
   .facts .path{grid-column:1/-1;margin-top:4px;color:var(--mute);font-size:.85rem;line-height:1.4}
   .facts .when{color:var(--mute);font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;align-self:baseline}
   .project-photo{margin-bottom:clamp(40px,5vw,64px)}
@@ -207,7 +207,9 @@
   .split.flip>:first-child{order:2}
   .split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}   /* image side keeps the wide column */
   .split h3{margin-bottom:18px}
-  .project-head.with-photo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
+  .project-head.with-photo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
+  .project-head.with-photo .twocol{grid-template-columns:1fr;gap:36px;margin-top:clamp(32px,4vw,48px)}
+  .project-head.with-photo .head-photo{position:sticky;top:calc(var(--nav-h) + 24px)}
   .project-head.with-photo .bar{grid-template-columns:1fr;margin-bottom:0}
   .head-photo .fig{aspect-ratio:.75}
   .twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin-top:clamp(40px,5vw,64px)}
@@ -595,33 +597,31 @@
     <div class="project" id="drs">
       <div class="project-head with-photo">
         <div>
-          <p class="crumb">Aero subsystem<span>/</span>First in team history</p>
           <h2 class="big">DRS</h2>
           <div class="bar">
             <p class="lede">Drag reduction system. 40% less drag on the straights.</p>
             <p>Built with two other rookies: the team&rsquo;s first DRS, an 800 psi pneumatic system driven by competition-point targets.</p>
           </div>
+          <div class="twocol">
+            <div>
+              <h3>CFD and competition-point targets</h3>
+              <ul class="bul">
+                <li>Ran <b>competition simulation and CFD in parallel</b> to set mass and drag targets against a <b>5-point</b> goal.</li>
+                <li>Constraints: <b>2 kg max added mass</b> and a target <b>C<sub>D</sub> of 1.0</b>.</li>
+                <li>Used a <b>2D genetic algorithm</b> to find the minimal-drag configuration; delta-velocity CFD confirmed the gain on the Endurance track.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>800 psi pneumatic actuation</h3>
+              <ul class="bul">
+                <li>Designed an <b>800 psi pneumatic loop</b>: two adjustable step-down regulators (80 psi operating), an 800 psi purge valve, and a 3000 psi burst disk.</li>
+                <li>Built an <b>MDF prototype</b> to iterate the actuation linkage before committing to final hardware.</li>
+                <li>Achieved a <b>40% drag reduction</b> on straights.</li>
+              </ul>
+            </div>
+          </div>
         </div>
         <figure class="head-photo"><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.png"><img src="images/drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>REVX</b> DRS Final assembly</figcaption></figure>
-      </div>
-
-      <div class="twocol">
-        <div>
-          <h3>CFD and competition-point targets</h3>
-          <ul class="bul">
-            <li>Ran <b>competition simulation and CFD in parallel</b> to set mass and drag targets against a <b>5-point</b> goal.</li>
-            <li>Constraints: <b>2 kg max added mass</b> and a target <b>C<sub>D</sub> of 1.0</b>.</li>
-            <li>Used a <b>2D genetic algorithm</b> to find the minimal-drag configuration; delta-velocity CFD confirmed the gain on the Endurance track.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>800 psi pneumatic actuation</h3>
-          <ul class="bul">
-            <li>Designed an <b>800 psi pneumatic loop</b>: two adjustable step-down regulators (80 psi operating), an 800 psi purge valve, and a 3000 psi burst disk.</li>
-            <li>Built an <b>MDF prototype</b> to iterate the actuation linkage before committing to final hardware.</li>
-            <li>Achieved a <b>40% drag reduction</b> on straights.</li>
-          </ul>
-        </div>
       </div>
 
       <div class="jrow wide-fig" style="grid-template-columns:1.473fr 2.154fr 1.4fr">
@@ -779,12 +779,14 @@
        cardWidth (side cards, e.g. 'min(860px,52%)'), yaw / pitch (degrees; yaw 0 = side view), zoom (>1 = closer) */
     /* each step: label, owner (shown after the label; default 'My work'), title, optional lede (uppercase line under the title), bullets, optional note (small line at the end) */
     steps: [
-      { label:'Full car', owner:'My role', focus:[], aero:'split', yaw:34, pitch:22,
-        title:'REV12 full CAD',
-        lede:'The team&rsquo;s <em>first four-wheel-drive car in over a decade</em>. CoG height down 8%.',
+      { label:'Project management', owner:'My role', focus:[], aero:'split', yaw:34, pitch:22,
+        title:'Project management',
+        lede:'The team&rsquo;s <em>first four-wheel-drive car in over a decade</em>.',
         bullets:[
-          'Led <b>packaging and integration across every subsystem</b>, cutting CoG height by <b>8%</b>.',
-          'Owned timelines, supplier procurement, BOM, and engineering risk from concept to track.'
+          'Led <b>packaging and integration across every subsystem</b>.',
+          'Owned the <b>master timeline</b> from concept to track, setting design, manufacturing, and validation milestones.',
+          'Ran <b>supplier procurement and the BOM</b> for the full car.',
+          'Managed <b>engineering risk</b> across subsystems, tracking open issues to closure.'
         ],
         note:'Scroll through the car one subsystem at a time.' },
       { label:'Drivetrain', focus:['drivetrain'], shots:'shots-drivetrain',
@@ -805,6 +807,7 @@
       { label:'Driver interface', focus:['di'], shots:'shots-chassis', side:'wide', yaw:0, pitch:8,
         title:'Driver interface and chassis',
         bullets:[
+          'Reclined the <b>seat</b> further, cutting CoG height by <b>8%</b>.',
           'Owned the <b>steering rack cover</b>: driver-interface ergonomics and protection at the front bulkhead.',
           'Coordinated interfaces across subsystems to keep the chassis build on the master schedule.'
         ] },
