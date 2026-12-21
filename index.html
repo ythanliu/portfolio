@@ -26,7 +26,8 @@
                   wheelhub-final.pdf, rear-upright-final.pdf  (PDFs are drawn on the page; no PNG needed),
                   gearbox-section.png, cooling-loop.png,
                   chassis-frame.png, steering-rack-cover.png,
-                  accumulator.png, inverter-enclosure.png, primary-bracket.png,
+                  mock-moc-1.png, mock-moc-2.png, accumulator.png, inverter-enclosure.png, primary-bracket.png,
+                  ca-buckling-fea-setup.png, ca-buckling-fea.png, mass-tracking.png, wd-sweep.png,
                   suspension.png, steering-angle-sensor.png
      Missing screenshots are hidden. Set SHOW_MISSING_IMAGES = true (bottom of file) to see what's still needed.
   3. REV12 3D VIEWER: aero_top.glb, drivetrain_top.glb, di_top.glb, accum_top.glb, sus_top.glb sit next
@@ -470,6 +471,10 @@
       </div>
       <div class="shot-set" id="shots-accumulator">
         <div><h4>Accumulator</h4></div>
+        <div class="gal">
+          <figure><div class="fig studio" data-file="images/mock-moc-1.png"><img src="images/mock-moc-1.png" alt="MOC enclosure prototype 1" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 1.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/mock-moc-2.png"><img src="images/mock-moc-2.png" alt="MOC enclosure prototype 2" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 2.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
+        </div>
         <div class="gal three">
           <figure><div class="fig studio" data-file="images/accumulator.png"><img src="images/accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
           <figure><div class="fig studio" data-file="images/inverter-enclosure.png"><img src="images/inverter-enclosure.png" alt="Inverter enclosure" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 10</b> Inverter enclosure.</figcaption></figure>
@@ -479,12 +484,20 @@
       <div class="shot-set" id="shots-chassis">
         <div><h4>Driver interface and chassis</h4></div>
         <div class="gal">
+          <figure><div class="fig paper contain" data-file="images/mass-tracking.png"><img src="images/mass-tracking.png" alt="Mass tracking spreadsheet" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Mass tracking.</b> Mass tracking spreadsheet leads packaging decisions from the vehicle dynamics weight distribution sweep.</figcaption></figure>
+          <figure><div class="fig paper contain" data-file="images/wd-sweep.png"><img src="images/wd-sweep.png" alt="Weight distribution sweep" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Weight distribution sweep.</b> Mass tracking spreadsheet leads packaging decisions from the vehicle dynamics weight distribution sweep.</figcaption></figure>
+        </div>
+        <div class="gal">
           <figure><div class="fig studio" data-file="images/chassis-frame.png"><img src="images/chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
           <figure><div class="fig studio" data-file="images/steering-rack-cover.png"><img src="images/steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-suspension">
         <div><h4>Suspension</h4></div>
+        <div class="gal">
+          <figure><div class="fig paper contain" data-file="images/ca-buckling-fea-setup.png"><img src="images/ca-buckling-fea-setup.png" alt="Control arm buckling FEA setup" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Buckling setup.</b> Eigenvalue buckling FEA for off-axis pushrod loading.</figcaption></figure>
+          <figure><div class="fig paper contain" data-file="images/ca-buckling-fea.png"><img src="images/ca-buckling-fea.png" alt="Control arm buckling FEA result" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Buckling result.</b> Eigenvalue buckling FEA for off-axis pushrod loading.</figcaption></figure>
+        </div>
         <div class="gal">
           <figure><div class="fig studio" data-file="images/suspension.png"><img src="images/suspension.png" alt="Tie-rod linkage" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 12</b> Tie-rod linkage.</figcaption></figure>
           <figure><div class="fig studio" data-file="images/steering-angle-sensor.png"><img src="images/steering-angle-sensor.png" alt="Steering angle sensor mount" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 13</b> Steering angle sensor.</figcaption></figure>
