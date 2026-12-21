@@ -46,7 +46,7 @@
     --mute:#918e89;
     --rule:#2c2c2a;
     --red:#d0504a;
-    --studio:radial-gradient(120% 95% at 50% 35%,#f4f4ee 0%,#dedfd5 68%,#cfd0c6 100%);
+    --studio:radial-gradient(125% 100% at 50% 30%,#e4e5e7 0%,#c3c5c9 55%,#8f9297 100%);   /* backdrop for CAD and the 3D viewer */
     --max:1320px;
     --gutter:clamp(20px,4vw,56px);
     --nav-h:72px;
@@ -275,7 +275,7 @@
     .tools{top:12px;right:12px}
     .hint{display:none}
     .jrow{grid-template-columns:1fr!important}
-    .gal,.gal.three{grid-template-columns:1fr}
+    .gal,.gal.three{grid-template-columns:1fr!important}
     .res{grid-template-columns:84px minmax(0,1fr)}
   }
   @media (prefers-reduced-motion:reduce){
@@ -679,15 +679,21 @@
     // Subsystems exported for one side only: 'copy' adds a mirrored copy on the other side,
     // 'flip' moves the part to the other side instead.
     mirror: { suspension: 'copy' },
+    solid: true,          // make every part opaque, even ones exported with a transparent appearance
+    darken: 0.7,          // multiplies the exported colors (1 = as exported); parts with a paint rule or look keep their color
     // Paint individual parts by name. A part matches when its name, or the name of a sub-assembly it
     // sits in, contains one of the match strings (case, spaces, underscores and dots are ignored).
     // The first matching rule wins; rules override looks. Open the browser console to see match counts.
     paint: [
+      { match: ['rear wing cf skin'],
+        color: '#26262a', roughness: 0.38, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.15 },   // solid carbon
       { match: ['tire, 16x7.5, 43075, Hoosier'],
         color: '#1c1c1e', roughness: 0.85, metalness: 0 },          // tires: darkest gray
-      { match: ['chassis', 'seat', 'dashfront', 'dashback', 'pcm box', 'pcm box lid',
+      { match: ['headrest', 'control arm', 'pushrod', 'tie rod', 'chassis'],
+        color: '#5a5a5f', roughness: 0.6, metalness: 0.15 },        // medium gray: lighter than the dark gray parts
+      { match: ['seat', 'dashfront', 'dashback', 'pcm box', 'pcm box lid',
                 'switchbox main body', 'top cover', 'penthouse walls', 'secondary lid for window', 'vnbox',
-                'Steering_wheel_v5'],
+                'Steering_wheel_v5', 'lighthouse'],
         color: '#2e2e31', roughness: 0.7, metalness: 0.1 }          // dark gray
     ],
     flySeconds: 1.3,      // camera move time between stops
@@ -746,6 +752,7 @@
     if(SHOW_MISSING_IMAGES) return;
     var holder = im.closest('.shot-set figure'); if(!holder) return;
     holder.hidden = true;
+    if(window.fitRows) setTimeout(window.fitRows, 0);
     var set = holder.closest('.shot-set');
     if(!set.querySelector('figure:not([hidden])')){
       set.hidden = true;
@@ -785,13 +792,37 @@
     if(figEl._drawn) return; figEl._drawn = true;
     var box = figEl.querySelector('.fig'), cv = box.querySelector('canvas');
     renderPdf(figEl.dataset.pdf, cv, Math.max(box.clientWidth, 320) * 1.5, +figEl.dataset.page || 1)
-      .then(function(ratio){ box.style.aspectRatio = ratio; })
+      .then(function(ratio){ box.style.aspectRatio = ratio; if(window.fitRows) window.fitRows(); })
       .catch(function(){ markMissing(cv); });
   }
   if('IntersectionObserver' in window){
     var dio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ drawSheet(e.target); dio.unobserve(e.target); } }); }, { rootMargin: '800px 0px' });
     drawings.forEach(function(d){ dio.observe(d); });
   } else drawings.forEach(drawSheet);
+
+  /* ---------- auto-fit: every gallery row sizes itself from its images ----------
+     Each box takes its image's proportions, and images in the same row share one height,
+     so nothing is cropped or letterboxed. Re-runs whenever an image or drawing finishes loading. */
+  function ratioOf(fig){
+    var box = fig.querySelector('.fig'); if(!box) return 0;
+    var im = box.querySelector('img'), cv = box.querySelector('canvas');
+    if(im && im.classList.contains('crop')) return parseFloat(box.style.aspectRatio) || 0;   // cropped renders keep their crop
+    if(im && im.naturalWidth) return im.naturalWidth / im.naturalHeight;
+    if(cv && cv.width > 300) return cv.width / cv.height;
+    return 0;
+  }
+  function fitRow(row){
+    var figs = [].slice.call(row.children).filter(function(f){ return f.tagName === 'FIGURE' && !f.hidden; });
+    var ratios = figs.map(ratioOf);
+    if(!figs.length || ratios.some(function(r){ return !r; })) return;   // wait until every image has loaded
+    figs.forEach(function(f, i){ f.querySelector('.fig').style.aspectRatio = ratios[i]; });
+    row.style.gridTemplateColumns = ratios.map(function(r){ return r.toFixed(3) + 'fr'; }).join(' ');
+  }
+  window.fitRows = function(){ document.querySelectorAll('.gal, .jrow').forEach(fitRow); };
+  document.querySelectorAll('.gal img, .jrow img').forEach(function(im){
+    im.addEventListener('load', function(){ fitRow(im.closest('.gal, .jrow')); });
+  });
+  window.addEventListener('load', window.fitRows);
 
   /* ---------- subsystem sections: show while in view, hide before and after ----------
      Applies to every .shot-set (and anything with data-reveal), so new subsystem sections get it too. */
@@ -962,7 +993,7 @@
     Promise.all(keys.map(k => new Promise(res => tryLoad(k, [S.files[k]].concat(S.lfsBase ? [S.lfsBase + S.files[k]] : []), g => {
       const look = S.looks && S.looks[k] ? new THREE.MeshPhysicalMaterial(S.looks[k]) : null;
       const ruleMats = {};   // one material per rule per subsystem, so fades stay per subsystem
-      const ruleMat = i => ruleMats[i] || (ruleMats[i] = new THREE.MeshPhysicalMaterial(paintRules[i].props));
+      const ruleMat = i => ruleMats[i] || (ruleMats[i] = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...paintRules[i].props }));
       const seen = new Set(), mats = [];
       g.scene.traverse(o => {
         if (!o.isMesh) return;
@@ -974,6 +1005,9 @@
         [].concat(o.material).forEach(m => {
           if (seen.has(m)) return; seen.add(m);
           if (k === S.split.file) m.side = THREE.DoubleSide;   // cut shells stay solid-looking
+          const custom = m === look || Object.values(ruleMats).includes(m);
+          if (!custom && S.darken != null && S.darken !== 1 && m.color) m.color.multiplyScalar(S.darken);
+          if (S.solid) { m.transparent = false; m.opacity = 1; m.alphaTest = 0; m.depthWrite = true; if (m.transmission) m.transmission = 0; }
           mats.push({ m, op: m.opacity, tr: m.transparent, dw: m.depthWrite });
         });
       });
