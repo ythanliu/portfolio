@@ -244,6 +244,8 @@
   .card .meta{color:var(--red);margin-bottom:8px}
   .card h3{font-size:1.5rem;margin-bottom:16px;color:var(--cream)}
   .card .bul{font-size:.95rem;gap:10px}
+  .card .card-lede{text-transform:uppercase;font-size:1.02rem;line-height:1.4;color:var(--text);margin:-4px 0 16px}
+  .card .card-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:.72rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
   .card .bracket{display:inline-block;margin-top:16px;color:var(--text)}
   .hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:14px;z-index:2;font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#7c7b74;pointer-events:none}
   .progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.12);z-index:3}
@@ -455,10 +457,6 @@
       <div class="project-head">
         <h2 class="big">REV12</h2>
         <p class="role">Mechanical Lead<span>2026&ndash;2027</span></p>
-        <div class="bar">
-          <p class="lede">The team&rsquo;s first four-wheel-drive car in ten years. CoG height down 8%.</p>
-          <p>Cradle-to-grave ownership of design, manufacturing, and validation: timelines, supplier procurement, BOM, and engineering risk. Scroll through the car one subsystem at a time.</p>
-        </div>
       </div>
     </div>
   </div>
@@ -770,14 +768,17 @@
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
     /* step options: side 'left' | 'right' | 'wide' (card along the bottom, model above it),
        cardWidth (side cards, e.g. 'min(860px,52%)'), yaw / pitch (degrees; yaw 0 = side view), zoom (>1 = closer) */
+    /* each step: label, title, optional lede (uppercase line under the title), bullets, optional note (small line at the end) */
     steps: [
       { label:'Full car', focus:[], aero:'split', yaw:34, pitch:22,
         title:'REV12 full CAD',
+        lede:'The team&rsquo;s first four-wheel-drive car in ten years. CoG height down 8%.',
         bullets:[
-          'First four-wheel-drive formula-style car the team has built in ten years.',
+          'Cradle-to-grave ownership of <b>design, manufacturing, and validation</b>.',
           'Led <b>packaging and integration across every subsystem</b>, cutting CoG height by <b>8%</b>.',
           'Owned timelines, supplier procurement, BOM, and engineering risk from concept to track.'
-        ] },
+        ],
+        note:'Scroll through the car one subsystem at a time.' },
       { label:'Drivetrain', focus:['drivetrain'], shots:'shots-drivetrain',
         title:'Modular in-wheel planetary gearboxes',
         bullets:[
@@ -978,8 +979,10 @@
     b.addEventListener('click', () => scrollToStep(i)); chipsEl.appendChild(b); chips.push(b);
     const c = document.createElement('div'); c.className = 'card ' + (st.side || (i % 2 ? 'right' : 'left'));
     if (st.cardWidth && st.side !== 'wide') c.style.width = st.cardWidth;
-    c.innerHTML = '<div class="card-text"><p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
-      + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul></div>'
+    c.innerHTML = '<div class="card-text"><p class="meta">' + st.label + '</p><h3>' + st.title + '</h3>'
+      + (st.lede ? '<p class="card-lede">' + st.lede + '</p>' : '') + '<ul class="bul">'
+      + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+      + (st.note ? '<p class="card-note">' + st.note + '</p>' : '') + '</div>'
       + (st.thumbs ? '<div class="thumbs">' + st.thumbs.map(t => '<button type="button" data-lb-src="' + t.src + '" data-lb-cap="' + t.cap
           + '"><img src="' + t.src + '" alt="" loading="lazy" onerror="this.parentNode.hidden=true"></button>').join('') + '</div>' : '')
       ;
