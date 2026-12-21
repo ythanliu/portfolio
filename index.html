@@ -26,7 +26,7 @@
                   wheelhub-final.pdf, rear-upright-final.pdf  (PDFs are drawn on the page; no PNG needed),
                   gearbox-section.png, cooling-loop.png,
                   chassis-frame.png, steering-rack-cover.png,
-                  mock-moc-1.png, mock-moc-2.png, accumulator.png, inverter-enclosure.png, primary-bracket.png,
+                  mock-moc-1.jpg, mock-moc-2.jpg, accumulator.png, inverter-enclosure.png, primary-bracket.png,
                   ca-buckling-fea-setup.png, ca-buckling-fea.png, mass-tracking.png, wd-sweep.png,
                   suspension.png, steering-angle-sensor.png
      Missing screenshots are hidden. Set SHOW_MISSING_IMAGES = true (bottom of file) to see what's still needed.
@@ -129,13 +129,17 @@
   .hero-first{min-height:calc(100svh - var(--nav-h) - clamp(28px,4vw,48px));display:flex;flex-direction:column;justify-content:space-between;
               padding-bottom:clamp(28px,4vw,48px)}
   .hero h1{font-size:clamp(3.4rem,14.5vw,14rem);margin:auto 0 clamp(40px,6vw,72px) -.045em;padding-top:clamp(40px,8vh,120px)}
-  .hero-lede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;border-top:1px solid var(--rule);padding-top:26px}
+  .hero-lede{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px 56px;border-top:1px solid var(--rule);padding-top:26px}
   .hero-lede .sub{color:var(--mute);font-size:.95rem;max-width:40ch}
+  .hero-lede .lede{max-width:60ch}
+  .hero-lede .slot + .slot{margin-top:14px}
+  .hero-lede .sub b{color:var(--cream);font-weight:500}
   .project-photo{margin-bottom:clamp(40px,5vw,64px)}
   .project-photo .fig{aspect-ratio:2.486}
 
   /* ---------- section shell ---------- */
   section{padding:clamp(96px,12vw,168px) 0 0}
+  section.near{padding-top:clamp(64px,7vw,104px)}
   .sec-head{margin-bottom:clamp(36px,5vw,60px)}
   .sec-head h2{margin-bottom:clamp(28px,4vw,48px)}
   .sec-head .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;border-top:1px solid var(--rule);padding-top:24px}
@@ -144,7 +148,8 @@
   /* about */
   .about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,7vw,112px)}
   .prose{max-width:62ch}
-  .skills{display:grid;gap:30px}
+  .skills-block{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule);padding-top:22px}
+  .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,4vw,56px);margin-top:18px}
   .skills h4{font-size:.74rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:12px}
   .skills li{padding:2px 0}
 
@@ -195,7 +200,8 @@
 
   /* ---------- REV12 stage ---------- */
   .stage-wrap{position:relative}
-  .stage-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));padding:10px 0 18px;display:flex;flex-direction:column}
+  .stage-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));padding:6px 0 8px;display:flex;flex-direction:column}
+  .stage-pin.wrap{--pin-x:clamp(8px,1.2vw,20px);max-width:none;padding-left:var(--pin-x);padding-right:var(--pin-x)}  /* viewer spans the window */
   .viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--studio);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
   .viewport.dragging{cursor:grabbing}
   .viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -214,8 +220,8 @@
   .tools button.reset,.tools button.mode{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase}
   /* the active tab's card: what I did, plus that subsystem's screenshots */
   /* the active tab's card floats over the left or right of the viewer; the model shifts into the open side */
-  .cards{position:absolute;z-index:4;pointer-events:none;top:calc(10px + 66px);bottom:calc(18px + 34px);
-         left:16px;right:16px}
+  .cards{position:absolute;z-index:4;pointer-events:none;top:calc(6px + 66px);bottom:calc(8px + 34px);
+         left:calc(var(--pin-x,0px) + 16px);right:calc(var(--pin-x,0px) + 16px)}
   .card{position:absolute;top:0;max-height:100%;width:min(540px,44%);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;
         background:rgba(14,14,13,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
         padding:26px 26px 28px;opacity:0;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -310,6 +316,7 @@
     .jrow{grid-template-columns:1fr!important}
     .gal,.gal.three{grid-template-columns:1fr!important}
     .res{grid-template-columns:84px minmax(0,1fr)}
+    .skills{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -323,7 +330,6 @@
   <div class="wrap">
     <a class="mark" href="#top">Ethan Liu</a>
     <div class="links" id="navlinks">
-      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#racing">Racing</a>
       <a href="#awards">Awards</a>
@@ -341,11 +347,18 @@
     <h1 class="big">Ethan Liu</h1>
     <div class="hero-lede">
       <div>
-        <!-- HERO INTRO: write your own 2–3 sentences here, then delete class="slot" -->
-        <p class="slot lede">Your intro goes here. Two or three sentences on who you are and what you build.</p>
+        <!-- HERO INTRO: write your own intro here, then delete class="slot". Delete the second box if you only need one paragraph.
+             Previous copy, for reference:
+             "I love mechanical engineering and bring that energy to every project I touch. My professional
+              experience centers on the aerospace industry. During the school year I dedicate a huge chunk of
+              my time to Formula SAE as Mechanical Lead for Penn Electric Racing, owning our first 4WD
+              formula-style EV from concept to track. I ramp up fast, go beyond what's asked, and deliver
+              real impact from day one." -->
+        <p class="slot lede">Your intro goes here. Who you are, what you build, and how you work.</p>
+        <p class="slot">A second paragraph, if you want one: what got you into engineering, what you're looking for next.</p>
       </div>
       <div>
-        <p class="sub">University of Pennsylvania. B.S. Mechanical Engineering, M.S. Robotics. Mechanical Lead at Penn Electric Racing.</p>
+        <p class="sub">University of Pennsylvania. B.S. Mechanical Engineering, M.S. Robotics, <b>3.83 GPA</b>. Mechanical Lead at Penn Electric Racing.</p>
         <div class="actions">
           <a class="btn" href="#racing">See the work</a>
           <a class="bracket" href="https://www.linkedin.com/in/ethan-yliu/" target="_blank" rel="noopener">LinkedIn</a>
@@ -358,41 +371,23 @@
 
     <div class="results">
       <p class="label">Highlights</p>
-      <div class="res"><span class="n">3.83</span><span class="t">GPA<small>University of Pennsylvania</small></span></div>
+      <div class="res"><span class="n">2</span><span class="t">Aerospace internships<small>SpaceX, incoming Summer 2027. Relativity Space</small></span></div>
       <div class="res"><span class="n">6th</span><span class="t">Design, FSAE EV 2026<small>Design finalist. 15th overall of 108 teams</small></span></div>
-      <div class="res"><span class="n">2</span><span class="t">Aerospace internships<small>Relativity Space. SpaceX, incoming Summer 2027</small></span></div>
-      <div class="res"><span class="n">300+</span><span class="t">Hours on the mill and lathe<small>Manual and CNC machining</small></span></div>
+    </div>
+
+    <div class="skills-block" id="skills">
+      <p class="label">Skills</p>
+      <div class="skills">
+        <div><h4>CAD</h4><ul><li><b>SolidWorks</b> and <b>NX</b>, 5 years</li><li>GD&amp;T and tolerance stackups</li></ul></div>
+        <div><h4>Analysis and simulation</h4><ul><li>Siemens Star-CCM+, Luminary</li><li>Ansys Mechanical</li><li>Data analysis and instrumentation</li><li>Python, Excel</li></ul></div>
+        <div><h4>Manufacturing</h4><ul><li>CNC mill and lathe</li><li>Carbon fiber: wet layup, resin infusion</li><li>3D printing, laser cutting</li></ul></div>
+      </div>
     </div>
   </div>
 </header>
 
-<!-- ======================= ABOUT ======================= -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="title big">About</h2></div>
-    <div class="about-grid">
-      <div class="prose">
-        <!-- ABOUT SLOT: replace with your own paragraphs, then delete class="slot".
-             Previous copy, for reference:
-             "I love mechanical engineering and bring that energy to every project I touch. My professional
-              experience centers on the aerospace industry. During the school year I dedicate a huge chunk of
-              my time to Formula SAE as Mechanical Lead for Penn Electric Racing, owning our first 4WD
-              formula-style EV from concept to track. I ramp up fast, go beyond what's asked, and deliver
-              real impact from day one." -->
-        <p class="slot lede">Write about yourself here. What got you into engineering, what you care about, how you work.</p>
-        <p class="slot" style="margin-top:14px">A second paragraph is optional. Duplicate or delete this box as you like.</p>
-      </div>
-      <div class="skills">
-        <div><h4>CAD</h4><ul><li><b>SolidWorks</b> and <b>NX</b>, 5 years</li><li>GD&amp;T and tolerance stackups</li></ul></div>
-        <div><h4>Analysis and simulation</h4><ul><li>Siemens Star-CCM+, Luminary</li><li>Ansys Mechanical</li><li>Data analysis and instrumentation</li><li>Python, Excel</li></ul></div>
-        <div><h4>Manufacturing</h4><ul><li>CNC mill and lathe, 300+ hours</li><li>Carbon fiber: wet layup, resin infusion</li><li>3D printing, laser cutting</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ======================= EXPERIENCE ======================= -->
-<section id="experience">
+<section id="experience" class="near">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title big">Experience</h2>
@@ -493,8 +488,8 @@
       <div class="shot-set" id="shots-accumulator">
         <div><h4>Accumulator</h4></div>
         <div class="gal" data-caption="Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.">
-          <figure><div class="fig studio" data-file="images/mock-moc-1.png"><img src="images/mock-moc-1.png" alt="MOC enclosure prototype 1" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 1.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
-          <figure><div class="fig studio" data-file="images/mock-moc-2.png"><img src="images/mock-moc-2.png" alt="MOC enclosure prototype 2" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 2.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/mock-moc-1.jpg"><img src="images/mock-moc-1.jpg" alt="MOC enclosure prototype 1" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 1.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/mock-moc-2.jpg"><img src="images/mock-moc-2.jpg" alt="MOC enclosure prototype 2" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 2.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
         </div>
         <div class="gal three">
           <figure><div class="fig studio" data-file="images/accumulator.png"><img src="images/accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
@@ -756,7 +751,7 @@
     exposure: 0.8,        // overall brightness of the 3D view (lower = darker)
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
     steps: [
-      { label:'Full car', focus:[], aero:'split',
+      { label:'Full car', focus:[], aero:'split', zoom:1.06,
         title:'REV12 full CAD',
         bullets:[
           'First four-wheel-drive formula-style car the team has built in ten years.',
