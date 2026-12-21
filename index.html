@@ -163,9 +163,10 @@
   .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4.5vw,72px);margin-top:22px}
   .skills h4{font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
   .skills li:has(.amt){display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-  .skills .amt{flex:none;color:var(--red);font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .skills .amt{flex:none;color:var(--mute);font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
   .skills li{padding:10px 0;border-top:1px solid var(--rule);font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.3;color:var(--text)}
-  .skills li b{font-weight:600;color:var(--cream)}
+  .skills li b{font-weight:700;color:#fff}
+  .skills li{color:#a9a8a1}   /* plain items a step dimmer so bold ones stand out */
   @media (max-width:1100px) and (min-width:761px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   /* experience */
@@ -186,6 +187,7 @@
   /* racing */
   .team-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
   .team-intro p+p{color:var(--mute);max-width:52ch}
+  .team-intro em{font-style:normal;font-weight:500;color:var(--red)}
   .project{margin-top:clamp(112px,13vw,184px)}
   .project-head h2{font-size:clamp(3.6rem,10vw,8.5rem);margin:14px 0 clamp(32px,4vw,52px) -.035em}
   .project-head .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;border-top:1px solid var(--rule);padding-top:24px;margin-bottom:clamp(36px,5vw,60px)}
@@ -255,6 +257,7 @@
   .project-head .role-desc{max-width:62ch;margin:18px 0 clamp(28px,4vw,56px);color:var(--mute);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55}
   .card h3{font-size:1.5rem;margin-bottom:16px;color:var(--cream)}
   .card .bul{font-size:.95rem;gap:10px}
+  .card .card-lede em{font-style:normal;color:var(--red)}
   .card .card-lede{text-transform:uppercase;font-size:1.02rem;line-height:1.4;color:var(--text);margin:-4px 0 16px}
   .card .card-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:.72rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
   .card .bracket{display:inline-block;margin-top:16px;color:var(--text)}
@@ -406,11 +409,11 @@
       <div class="skills">
         <!-- SKILLS: <b> marks your strongest skills. Edit, add or remove <li> lines freely.
              AMOUNTS: the <span class="amt"> on a line shows its years or count on the right; add one to any line or delete it. -->
-        <div><h4>Design and CAD</h4><ul><li><span><b>SolidWorks</b> and <b>NX</b></span><span class="amt">5 yrs</span></li><li>GD&amp;T drawings and tolerance stackups</li><li>Design for manufacturing</li></ul></div>
+        <div><h4>Design and CAD</h4><ul><li><span><b>SolidWorks</b> and <b>NX</b></span><span class="amt">5 yrs</span></li><li><b>GD&amp;T</b> drawings and tolerance stackups</li><li>Design for manufacturing</li></ul></div>
         <div><h4>Structural analysis</h4><ul><li><span><b>FEA</b> in Ansys Mechanical</span><span class="amt">3 yrs</span></li><li>Hand calcs</li><li>Bolted joint analysis and margins</li></ul></div>
         <div><h4>Fluids and thermal</h4><ul><li><span><b>CFD</b> in Siemens Star-CCM+, Luminary</span><span class="amt">3 yrs</span></li><li>Thermal and cooling-loop modeling</li></ul></div>
-        <div><h4>Programming and modeling</h4><ul><li>Object-oriented programming in Python</li><li>Spreadsheet models and engineering calculators</li><li>Scripted design sweeps and optimization</li></ul></div>
-        <div><h4>Testing</h4><ul><li>Data analysis and visualization</li><li>Instrumentation</li></ul></div>
+        <div><h4>Programming and modeling</h4><ul><li>Object-oriented programming</li><li><b>Spreadsheet models</b> and engineering calculators</li><li>Scripted design sweeps and optimization</li></ul></div>
+        <div><h4>Testing</h4><ul><li><b>Data analysis and visualization</b></li><li>Instrumentation</li></ul></div>
         <div><h4>Manufacturing</h4><ul><li><span>CNC mill and lathe</span><span class="amt">300+ hrs</span></li><li><span>Carbon fiber: wet layup, resin infusion</span><span class="amt">60+ parts</span></li><li>3D printing, laser cutting</li></ul></div>
       </div>
     </div>
@@ -460,7 +463,7 @@
     </div>
     <div class="team-intro" style="border-top:1px solid var(--rule);padding-top:26px">
       <p class="lede">The University of Pennsylvania&rsquo;s Formula SAE Electric team. Each season we design, build, and race a formula-style electric car.</p>
-      <p>I led aerodynamics design for REV11, our contender for the 2025-26 season. In 2026, we finished 15th of 108 teams at FSAE EV 2026, with 6th in Design. REV12, the car I&rsquo;m building as mechanical lead, is the team&rsquo;s first four-wheel-drive car in ten years.</p>
+      <p>I led aerodynamics design for REV11, our contender for the 2025-26 season. In 2026, we finished 15th of 108 teams at FSAE EV 2026, with 6th in Design. REV12, the car I&rsquo;m building as mechanical lead, is the team&rsquo;s <em>first four-wheel-drive car in over a decade</em>.</p>
     </div>
 
     <!-- ================= REV12 ================= -->
@@ -607,7 +610,7 @@
           <h3>CFD and competition-point targets</h3>
           <ul class="bul">
             <li>Ran <b>competition simulation and CFD in parallel</b> to set mass and drag targets against a <b>5-point</b> goal.</li>
-            <li>Constraints: <b>2 kg max added mass</b> and a target <b>C<sub>d</sub> of 1.0</b>.</li>
+            <li>Constraints: <b>2 kg max added mass</b> and a target <b>C<sub>D</sub> of 1.0</b>.</li>
             <li>Used a <b>2D genetic algorithm</b> to find the minimal-drag configuration; delta-velocity CFD confirmed the gain on the Endurance track.</li>
           </ul>
         </div>
@@ -622,7 +625,7 @@
       </div>
 
       <div class="jrow wide-fig" style="grid-template-columns:1.473fr 2.154fr 1.4fr">
-        <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Pneumatic piston and linkage CAD.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Pneumatic piston and linkage.</figcaption></figure>
         <figure>
           <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.png"><img src="images/drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>CFD.</b> Velocity streamlines over the car with DRS</figcaption>
@@ -778,7 +781,7 @@
     steps: [
       { label:'Full car', owner:'My role', focus:[], aero:'split', yaw:34, pitch:22,
         title:'REV12 full CAD',
-        lede:'The team&rsquo;s first four-wheel-drive car in ten years. CoG height down 8%.',
+        lede:'The team&rsquo;s <em>first four-wheel-drive car in over a decade</em>. CoG height down 8%.',
         bullets:[
           'Led <b>packaging and integration across every subsystem</b>, cutting CoG height by <b>8%</b>.',
           'Owned timelines, supplier procurement, BOM, and engineering risk from concept to track.'
