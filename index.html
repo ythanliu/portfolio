@@ -125,11 +125,14 @@
 
   /* ---------- hero ---------- */
   .hero{padding:clamp(28px,4vw,48px) 0 0}
-  .hero h1{font-size:clamp(3.4rem,12vw,11rem);margin:clamp(14px,2vw,24px) 0 clamp(40px,6vw,72px) -.04em}
+  /* first screen: name and intro fill the viewport, highlights follow below the fold */
+  .hero-first{min-height:calc(100svh - var(--nav-h) - clamp(28px,4vw,48px));display:flex;flex-direction:column;justify-content:space-between;
+              padding-bottom:clamp(28px,4vw,48px)}
+  .hero h1{font-size:clamp(3.4rem,14.5vw,14rem);margin:auto 0 clamp(40px,6vw,72px) -.045em;padding-top:clamp(40px,8vh,120px)}
   .hero-lede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;border-top:1px solid var(--rule);padding-top:26px}
   .hero-lede .sub{color:var(--mute);font-size:.95rem;max-width:40ch}
-  .hero-car{margin:clamp(48px,6vw,80px) 0 clamp(64px,8vw,112px)}
-  .hero-car .fig{aspect-ratio:2.486}
+  .project-photo{margin-bottom:clamp(40px,5vw,64px)}
+  .project-photo .fig{aspect-ratio:2.486}
 
   /* ---------- section shell ---------- */
   section{padding:clamp(96px,12vw,168px) 0 0}
@@ -180,6 +183,9 @@
   .split.flip>:first-child{order:2}
   .split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}   /* image side keeps the wide column */
   .split h3{margin-bottom:18px}
+  .project-head.with-photo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
+  .project-head.with-photo .bar{grid-template-columns:1fr;margin-bottom:0}
+  .head-photo .fig{aspect-ratio:.75}
   .twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin-top:clamp(40px,5vw,64px)}
   .twocol h3{margin-bottom:18px}
   .wide-fig{margin-top:clamp(40px,5vw,64px)}
@@ -258,16 +264,20 @@
   .lb-cap{font-size:.74rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:center;max-width:80ch}
   .lb-cap b{color:var(--text);font-weight:500}
   .lb-close{position:absolute;top:20px;right:clamp(12px,3vw,40px);background:none;border:0;color:var(--text);cursor:pointer;font:inherit}
-  .card .shots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
-  .card .shot{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+  .card .shots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
+  .card .shot.group{grid-column:1/-1}                       /* shared-caption groups use the full card width */
+  .card .group-row{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-items:start}
+  .card .shot-btn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
   .card .shot .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--studio)}
   .card .shot .thumb.paper{background:#fff}
   .card .shot img,.card .shot canvas{display:block;width:100%;height:100%}
   .card .shot img{object-fit:cover}            /* uniform tiles; full-screen view shows the whole image */
-  .card .shot canvas{object-fit:contain}
-  .card .shot span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;
-                   font-size:.64rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;color:var(--mute)}
-  .card .shot:hover span{color:var(--text)}
+  .card .group img,.card .shot canvas{object-fit:contain}
+  .card .shot>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;
+                   font-size:.66rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.45;color:var(--mute)}
+  .card .group>span{-webkit-line-clamp:4}
+  .card .shot:hover>span{color:var(--text)}
+  .card .shot .pdf{display:inline-block;margin-top:6px;font-size:.66rem;color:var(--text)}
   .card .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
   .card .thumbs button{aspect-ratio:4/3;padding:0;border:1px solid var(--rule);background:#fff;cursor:zoom-in;overflow:hidden}
   .card .thumbs img{width:100%;height:100%;object-fit:contain;display:block}
@@ -281,7 +291,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:960px){
-    .hero-lede,.about-grid,.job,.sec-head .bar,.team-intro,.project-head .bar,.split,.shot-set,.contact .bar{grid-template-columns:1fr}
+    .project-head.with-photo,.hero-lede,.about-grid,.job,.sec-head .bar,.team-intro,.project-head .bar,.split,.shot-set,.contact .bar{grid-template-columns:1fr}
     .split.flip,.twocol{grid-template-columns:1fr}
     .split.flip>:first-child{order:0}
     .links a:not(.bracket){display:none}
@@ -326,6 +336,7 @@
 <!-- ======================= HERO ======================= -->
 <header class="hero" id="top">
   <div class="wrap">
+    <div class="hero-first">
     <p class="crumb">Portfolio<span>/</span>Mechanical engineer</p>
     <h1 class="big">Ethan Liu</h1>
     <div class="hero-lede">
@@ -342,10 +353,8 @@
         </div>
       </div>
     </div>
+    </div>
 
-    <figure class="hero-car">
-      <div class="fig shade" data-file="images/rev11-aero.png"><img src="images/rev11-aero.png" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026. I led its aero package.</span></div>
-    </figure>
 
     <div class="results">
       <p class="label">Highlights</p>
@@ -483,7 +492,7 @@
       </div>
       <div class="shot-set" id="shots-accumulator">
         <div><h4>Accumulator</h4></div>
-        <div class="gal">
+        <div class="gal" data-caption="Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.">
           <figure><div class="fig studio" data-file="images/mock-moc-1.png"><img src="images/mock-moc-1.png" alt="MOC enclosure prototype 1" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 1.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
           <figure><div class="fig studio" data-file="images/mock-moc-2.png"><img src="images/mock-moc-2.png" alt="MOC enclosure prototype 2" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>MOC prototype 2.</b> Two prototypes for the MOC enclosure led design decisions to have two removable panels and upright-mounted inverters for maximum accessibility.</figcaption></figure>
         </div>
@@ -495,7 +504,7 @@
       </div>
       <div class="shot-set" id="shots-chassis">
         <div><h4>Driver interface and chassis</h4></div>
-        <div class="gal">
+        <div class="gal" data-caption="Mass tracking spreadsheet leads packaging decisions from the vehicle dynamics weight distribution sweep.">
           <figure><div class="fig paper contain" data-file="images/mass-tracking.png"><img src="images/mass-tracking.png" alt="Mass tracking spreadsheet" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Mass tracking.</b> Mass tracking spreadsheet leads packaging decisions from the vehicle dynamics weight distribution sweep.</figcaption></figure>
           <figure><div class="fig paper contain" data-file="images/wd-sweep.png"><img src="images/wd-sweep.png" alt="Weight distribution sweep" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Weight distribution sweep.</b> Mass tracking spreadsheet leads packaging decisions from the vehicle dynamics weight distribution sweep.</figcaption></figure>
         </div>
@@ -506,7 +515,7 @@
       </div>
       <div class="shot-set" id="shots-suspension">
         <div><h4>Suspension</h4></div>
-        <div class="gal">
+        <div class="gal" data-caption="Eigenvalue buckling FEA for off-axis pushrod loading.">
           <figure><div class="fig paper contain" data-file="images/ca-buckling-fea-setup.png"><img src="images/ca-buckling-fea-setup.png" alt="Control arm buckling FEA setup" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Buckling setup.</b> Eigenvalue buckling FEA for off-axis pushrod loading.</figcaption></figure>
           <figure><div class="fig paper contain" data-file="images/ca-buckling-fea.png"><img src="images/ca-buckling-fea.png" alt="Control arm buckling FEA result" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Buckling result.</b> Eigenvalue buckling FEA for off-axis pushrod loading.</figcaption></figure>
         </div>
@@ -527,6 +536,9 @@
           <p>Managed aero package design, manufacturing, and suspension integration on a timeline twice as aggressive as prior years.</p>
         </div>
       </div>
+      <figure class="project-photo">
+        <div class="fig shade" data-file="images/rev11-aero.png"><img src="images/rev11-aero.png" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026</span></div>
+      </figure>
 
       <div class="split">
         <div>
@@ -559,18 +571,16 @@
 
     <!-- ================= DRS ================= -->
     <div class="project" id="drs">
-      <div class="project-head">
-        <p class="crumb">Aero subsystem<span>/</span>First in team history</p>
-        <h2 class="big">DRS</h2>
-        <div class="bar">
-          <p class="lede">Drag reduction system. 40% less drag on the straights.</p>
-          <p>Built with two other rookies: the team&rsquo;s first DRS, an 800 psi pneumatic system driven by competition-point targets.</p>
+      <div class="project-head with-photo">
+        <div>
+          <p class="crumb">Aero subsystem<span>/</span>First in team history</p>
+          <h2 class="big">DRS</h2>
+          <div class="bar">
+            <p class="lede">Drag reduction system. 40% less drag on the straights.</p>
+            <p>Built with two other rookies: the team&rsquo;s first DRS, an 800 psi pneumatic system driven by competition-point targets.</p>
+          </div>
         </div>
-      </div>
-
-      <div class="jrow" style="grid-template-columns:.75fr 1.473fr;margin-top:0">
-          <figure><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.png"><img src="images/drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
-          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
+        <figure class="head-photo"><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.png"><img src="images/drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
       </div>
 
       <div class="twocol">
@@ -593,7 +603,8 @@
         </div>
       </div>
 
-      <div class="jrow wide-fig" style="grid-template-columns:2.154fr 1.4fr">
+      <div class="jrow wide-fig" style="grid-template-columns:1.473fr 2.154fr 1.4fr">
+        <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
         <figure>
           <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.png"><img src="images/drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>CFD.</b> Velocity streamlines over the car.</figcaption>
@@ -707,8 +718,8 @@
     fov: 30,              // camera lens, degrees
     defaultYaw: 62,       // full-car view: mostly from an end, so both halves of the split show
     defaultPitch: 30,
-    fitMargin: 1.18,      // >1 leaves room around the framed subsystem
-    minFrame: 0.5,        // smallest view, as a fraction of the whole car, so small parts keep some context
+    fitMargin: 1.06,      // 1 = subsystem touches the edges of the open area; higher leaves more room
+    minFrame: 0.45,       // closest a stop zooms, as a fraction of the full-car distance, so small parts keep context
     ghost: { color: '#b9bab3', opacity: 0.12 },   // other subsystems at a subsystem stop: plain grey x-ray
     // Replace a subsystem's exported materials with a single finish, to fix colors the export lost
     // or to make subsystems easier to tell apart. null = keep what SolidWorks exported.
@@ -960,29 +971,63 @@
     cardsEl.appendChild(c); cards.push(c);
   });
 
-  /* Each tab's screenshots come from its shot-set in the HTML (hidden on the page itself) */
+  /* Each tab's screenshots come from its shot-set in the HTML (hidden on the page itself).
+     A .gal with data-caption becomes one group: its images share a full-width row (widths follow each
+     image's shape) and that one caption. Other figures become uniform tiles with their own caption. */
+  function makeShot(fig, onChange){
+    const box = fig.querySelector('.fig'); if (!box) return null;
+    const cap = fig.querySelector('figcaption');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'shot-btn';
+    b._capHtml = cap ? cap.innerHTML : '';
+    const thumb = document.createElement('div'); thumb.className = 'thumb' + (box.classList.contains('paper') ? ' paper' : '');
+    if (fig.classList.contains('drawing')) {
+      const cv = document.createElement('canvas'); thumb.appendChild(cv);
+      b.dataset.lbPdf = fig.dataset.pdf; b.dataset.lbPage = fig.dataset.page || 1;
+      b._draw = () => window.renderPdf(fig.dataset.pdf, cv, 520, +(fig.dataset.page || 1))
+        .catch(() => { console.warn('[portfolio] drawing not found: ' + fig.dataset.pdf); b.hidden = true; onChange(); });
+    } else {
+      const src = box.querySelector('img'); if (!src) return null;
+      const im = document.createElement('img'); im.alt = src.alt || '';
+      im.onload = () => { b._ratio = im.naturalWidth / im.naturalHeight; onChange(); };
+      im.onerror = () => { console.warn('[portfolio] image not found: ' + src.getAttribute('src')); b.hidden = true; onChange(); };
+      im.src = src.getAttribute('src'); thumb.appendChild(im); b.dataset.lbSrc = src.getAttribute('src');
+    }
+    b.appendChild(thumb);
+    return b;
+  }
   function addGallery(card, id){
     const set = document.getElementById(id); if (!set) return;
     const grid = document.createElement('div'); grid.className = 'shots-grid';
-    const tidy = () => { if (!grid.querySelector('.shot:not([hidden])')) grid.hidden = true; };
-    set.querySelectorAll('figure').forEach(fig => {
-      const box = fig.querySelector('.fig'); if (!box) return;
-      const cap = fig.querySelector('figcaption');
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'shot';
-      b._capHtml = cap ? cap.innerHTML : '';
-      const thumb = document.createElement('div'); thumb.className = 'thumb' + (box.classList.contains('paper') ? ' paper' : '');
-      if (fig.classList.contains('drawing')) {
-        const cv = document.createElement('canvas'); thumb.appendChild(cv);
-        b.dataset.lbPdf = fig.dataset.pdf; b.dataset.lbPage = fig.dataset.page || 1;
-        b._draw = () => window.renderPdf(fig.dataset.pdf, cv, 520, +(fig.dataset.page || 1)).catch(() => { b.hidden = true; tidy(); });
+    const tidy = () => { grid.hidden = !grid.querySelector('.shot:not([hidden])'); };
+    set.querySelectorAll('.gal').forEach(gal => {
+      const figs = [...gal.querySelectorAll('figure')];
+      if (gal.dataset.caption) {
+        const cell = document.createElement('div'); cell.className = 'shot group';
+        const row = document.createElement('div'); row.className = 'group-row';
+        const btns = [];
+        const refit = () => {
+          const ok = btns.filter(x => !x.hidden);
+          if (!ok.length) { cell.hidden = true; tidy(); return; }
+          row.style.gridTemplateColumns = ok.map(x => (x._ratio || 1.33).toFixed(3) + 'fr').join(' ');
+          ok.forEach(x => { if (x._ratio) x.querySelector('.thumb').style.aspectRatio = x._ratio; });
+        };
+        figs.forEach(f => { const x = makeShot(f, refit); if (x) { x._capHtml = gal.dataset.caption; btns.push(x); row.appendChild(x); } });
+        const label = document.createElement('span'); label.textContent = gal.dataset.caption;
+        cell.append(row, label); grid.appendChild(cell); refit();
       } else {
-        const src = box.querySelector('img'); if (!src) return;
-        const im = document.createElement('img'); im.src = src.getAttribute('src'); im.alt = src.alt || '';
-        im.onerror = () => { b.hidden = true; tidy(); };
-        thumb.appendChild(im); b.dataset.lbSrc = src.getAttribute('src');
+        figs.forEach(f => {
+          const cell = document.createElement('div'); cell.className = 'shot';
+          const x = makeShot(f, () => { if (x && x.hidden) { cell.hidden = true; tidy(); } }); if (!x) return;
+          const cap = f.querySelector('figcaption');
+          const label = document.createElement('span'); label.textContent = cap ? cap.textContent.replace(/Open PDF/g, '').trim() : '';
+          cell.append(x, label);
+          if (f.dataset.pdf) {
+            const a = document.createElement('a'); a.className = 'bracket pdf'; a.href = f.dataset.pdf;
+            a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open PDF'; cell.appendChild(a);
+          }
+          grid.appendChild(cell);
+        });
       }
-      const label = document.createElement('span'); label.textContent = cap ? cap.textContent.replace(/Open PDF/g, '').trim() : '';
-      b.appendChild(thumb); b.appendChild(label); grid.appendChild(b);
     });
     if (grid.children.length) card.appendChild(grid);
   }
@@ -1148,11 +1193,22 @@
 
   /* ---------- camera stops: framed automatically from each subsystem's bounding box ---------- */
   const fly = { t: 1, p0: new THREE.Vector3(), p1: new THREE.Vector3(), q0: new THREE.Vector3(), q1: new THREE.Vector3() };
+  /* Closest camera distance at which every corner of the box fits the open part of the view */
+  function fitDistance(box, center, dir, vf, hf){
+    const f = dir.clone().negate(), r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
+    const u = new THREE.Vector3().crossVectors(r, f), tx = Math.tan(hf / 2), ty = Math.tan(vf / 2);
+    let d = 0;
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      const p = new THREE.Vector3(x, y, z).sub(center), zc = p.dot(dir);
+      d = Math.max(d, zc + Math.abs(p.dot(r)) / tx, zc + Math.abs(p.dot(u)) / ty);
+    }
+    return d;
+  }
+
   function stopFor(st){
     const ks = (st.focus || []).filter(k => parts[k]);
     const box = new THREE.Box3(); (ks.length ? ks : Object.keys(parts)).forEach(k => parts[k].groups.forEach(g => box.expandByObject(g)));
     const center = box.getCenter(new THREE.Vector3());
-    const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, carRadius * S.minFrame);
     let yaw = st.yaw;
     if (yaw == null) {
       const off = center.clone().setY(0);
@@ -1164,7 +1220,9 @@
     const dir = lat.clone().multiplyScalar(Math.cos(y)).add(lon.clone().multiplyScalar(Math.sin(y)))
                   .multiplyScalar(Math.cos(pitch)).add(new THREE.Vector3(0, Math.sin(pitch), 0)).normalize();
     const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf/2) * openAspect());
-    const dist = radius / Math.sin(Math.min(vf, hf) / 2) * S.fitMargin / (st.zoom || 1);
+    const carBox = new THREE.Box3(); Object.values(parts).forEach(p => p.groups.forEach(g => carBox.expandByObject(g)));
+    const dist = Math.max(fitDistance(box, center, dir, vf, hf),
+                          fitDistance(carBox, carBox.getCenter(new THREE.Vector3()), dir, vf, hf) * S.minFrame) * S.fitMargin / (st.zoom || 1);
     return { pos: center.clone().add(dir.multiplyScalar(dist)), target: center };
   }
   function flyTo(st, instant){
@@ -1192,7 +1250,7 @@
     if (i === cur && !force) return;
     const first = cur === -1; cur = i; const st = steps[i];
     chips.forEach((c,k) => c.classList.toggle('on', k === i));
-    cards[i].querySelectorAll('.shot').forEach(b => { if (b._draw) { const d = b._draw; b._draw = null; d(); } });
+    cards[i].querySelectorAll('.shot-btn').forEach(b => { if (b._draw) { const d = b._draw; b._draw = null; d(); } });
     cards.forEach((c,k) => c.classList.toggle('on', k === i));
     if (!ready) return;
     const focus = (st.focus || []).filter(k => parts[k]);
