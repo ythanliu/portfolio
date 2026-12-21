@@ -167,6 +167,10 @@
   .project-head h2{font-size:clamp(3.6rem,10vw,8.5rem);margin:14px 0 clamp(32px,4vw,52px) -.035em}
   .project-head .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;border-top:1px solid var(--rule);padding-top:24px;margin-bottom:clamp(36px,5vw,60px)}
   .project-head .bar p+p{color:var(--mute);max-width:54ch}
+  .project-head h2:has(+ .role){margin-bottom:clamp(14px,1.6vw,22px)}
+  .project-head .role{font-size:clamp(1.8rem,4vw,3.4rem);font-weight:500;line-height:1;letter-spacing:-.015em;text-transform:uppercase;
+                      color:var(--red);margin-bottom:clamp(32px,4vw,52px)}
+  .project-head .role span{display:block;margin-top:14px;font-size:.78rem;font-weight:500;letter-spacing:.05em;color:var(--mute)}
   .nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--rule)}
   .nums div{padding:16px 14px 0 0}
   .nums b{display:block;font-weight:500;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1;letter-spacing:-.03em;color:var(--red)}
@@ -185,34 +189,38 @@
 
   /* ---------- REV12 stage ---------- */
   .stage-wrap{position:relative}
-  .stage-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));padding:10px 0 18px;
-             display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,440px);gap:14px}
-  .viewport{position:relative;min-height:0;overflow:hidden;background:var(--studio);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .stage-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));padding:10px 0 18px;display:flex;flex-direction:column}
+  .viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--studio);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
   .viewport.dragging{cursor:grabbing}
   .viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:2;pointer-events:none;
           color:#7c7b74;font-size:.76rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;transition:opacity .5s}
   .status.gone{opacity:0}
-  .chips{position:absolute;left:16px;top:16px;right:16px;display:flex;flex-wrap:wrap;gap:4px;z-index:3}
+  .chips{position:absolute;left:16px;top:16px;right:160px;display:flex;flex-wrap:wrap;gap:4px;z-index:3}
   .chips button{font:inherit;font-size:.7rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:8px 12px;border:0;cursor:pointer;
                 background:rgba(14,14,13,.78);color:#a9a8a1;backdrop-filter:blur(8px);transition:background .2s,color .2s}
   .chips button:hover{color:#fff}
   .chips button.on{background:var(--red);color:#fff}
-  .tools{position:absolute;right:16px;bottom:18px;display:flex;gap:4px;z-index:3}
+  .tools{position:absolute;right:16px;top:16px;display:flex;gap:4px;z-index:3}
   .tools button{min-width:34px;height:34px;padding:0 10px;border:0;cursor:pointer;background:rgba(14,14,13,.78);color:#fff;
                 font:500 .95rem/1 "Jost",sans-serif;backdrop-filter:blur(8px);transition:background .2s}
   .tools button:hover{background:var(--red)}
   .tools button.reset,.tools button.mode{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase}
   /* the active tab's card: what I did, plus that subsystem's screenshots */
-  .cards{position:relative;min-height:0}
-  .card{position:absolute;inset:0;overflow:auto;z-index:3;background:var(--surface);scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;
-        padding:22px 22px 24px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+  /* the active tab's card floats over the left or right of the viewer; the model shifts into the open side */
+  .cards{position:absolute;z-index:4;pointer-events:none;top:calc(10px + 66px);bottom:calc(18px + 34px);
+         left:16px;right:16px}
+  .card{position:absolute;top:0;max-height:100%;width:min(540px,44%);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;
+        background:rgba(14,14,13,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        padding:26px 26px 28px;opacity:0;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card.left{left:0;transform:translateX(-32px)}
+  .card.right{right:0;transform:translateX(32px)}
   .card.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.35s}
   .card .meta{color:var(--red);margin-bottom:8px}
-  .card h3{font-size:1.3rem;margin-bottom:14px;color:var(--cream)}
-  .card .bul{font-size:.92rem;gap:9px}
+  .card h3{font-size:1.5rem;margin-bottom:16px;color:var(--cream)}
+  .card .bul{font-size:.95rem;gap:10px}
   .card .bracket{display:inline-block;margin-top:16px;color:var(--text)}
-  .hint{position:absolute;left:16px;bottom:26px;z-index:2;font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#7c7b74;pointer-events:none}
+  .hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:14px;z-index:2;font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#7c7b74;pointer-events:none}
   .progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.12);z-index:3}
   .progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .3s}
 
@@ -254,7 +262,9 @@
   .card .shot{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
   .card .shot .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--studio)}
   .card .shot .thumb.paper{background:#fff}
-  .card .shot img,.card .shot canvas{display:block;width:100%;height:100%;object-fit:contain}
+  .card .shot img,.card .shot canvas{display:block;width:100%;height:100%}
+  .card .shot img{object-fit:cover}            /* uniform tiles; full-screen view shows the whole image */
+  .card .shot canvas{object-fit:contain}
   .card .shot span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;
                    font-size:.64rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;color:var(--mute)}
   .card .shot:hover span{color:var(--text)}
@@ -277,10 +287,12 @@
     .links a:not(.bracket){display:none}
   }
   @media (max-width:760px){
-    .stage-pin{padding:8px 0 12px;display:flex;flex-direction:column;gap:10px}
+    .stage-pin{padding:8px 0 12px;gap:10px}
     .viewport{flex:0 0 50%}
-    .cards{flex:1}
-    .card{padding:18px 18px 20px}
+    .cards{position:relative;inset:auto;flex:1;pointer-events:auto}
+    .card,.card.left,.card.right{left:0;right:0;bottom:0;width:auto;max-height:none;padding:18px 18px 20px;transform:translateY(12px);
+                                  backdrop-filter:none;background:var(--surface)}
+    .card.on{transform:none}
     .chips{right:16px;top:auto;bottom:14px}
     .chips button:not(.on){display:none}
     .tools{top:12px;right:12px;bottom:auto}
@@ -419,8 +431,8 @@
     <!-- ================= REV12 ================= -->
     <div class="project" id="rev12">
       <div class="project-head">
-        <p class="crumb">Mechanical Lead<span>/</span>2026&ndash;2027</p>
         <h2 class="big">REV12</h2>
+        <p class="role">Mechanical Lead<span>2026&ndash;2027</span></p>
         <div class="bar">
           <p class="lede">The team&rsquo;s first four-wheel-drive car in ten years. CoG height down 8%.</p>
           <p>Cradle-to-grave ownership of design, manufacturing, and validation: timelines, supplier procurement, BOM, and engineering risk. Scroll through the car one subsystem at a time.</p>
@@ -508,8 +520,8 @@
     <!-- ================= REV11 ================= -->
     <div class="project" id="rev11">
       <div class="project-head">
-        <p class="crumb">Aerodynamics and Composites Lead<span>/</span>2025&ndash;2026</p>
         <h2 class="big">REV11</h2>
+        <p class="role">Aerodynamics and Composites Lead<span>2025&ndash;2026</span></p>
         <div class="bar">
           <p class="lede">Full aero package. 98 lb of downforce at 30 mph, up 39.7% from the previous year.</p>
           <p>Managed aero package design, manufacturing, and suspension integration on a timeline twice as aggressive as prior years.</p>
@@ -675,6 +687,7 @@
                     aero    OPTIONAL 'split' | 'full' | 'off' for this stop (default: split.start)
                     label, title, bullets   the card shown beside the viewer for this tab
                     shots   id of a shot-set in the HTML; its figures appear in this tab's card
+                    side    OPTIONAL 'left' | 'right' for the card (default alternates); the model shifts to the other side
                     thumbs  OPTIONAL small images on the card, each { src, cap }; click to enlarge
      ===================================================================== */
   var STAGE = {
@@ -694,7 +707,7 @@
     fov: 30,              // camera lens, degrees
     defaultYaw: 62,       // full-car view: mostly from an end, so both halves of the split show
     defaultPitch: 30,
-    fitMargin: 1.05,      // >1 leaves room around the framed subsystem
+    fitMargin: 1.18,      // >1 leaves room around the framed subsystem
     minFrame: 0.5,        // smallest view, as a fraction of the whole car, so small parts keep some context
     ghost: { color: '#b9bab3', opacity: 0.12 },   // other subsystems at a subsystem stop: plain grey x-ray
     // Replace a subsystem's exported materials with a single finish, to fix colors the export lost
@@ -937,7 +950,7 @@
   steps.forEach((st, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = st.label;
     b.addEventListener('click', () => scrollToStep(i)); chipsEl.appendChild(b); chips.push(b);
-    const c = document.createElement('div'); c.className = 'card';
+    const c = document.createElement('div'); c.className = 'card ' + (st.side || (i % 2 ? 'right' : 'left'));
     c.innerHTML = '<p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
       + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul>'
       + (st.thumbs ? '<div class="thumbs">' + st.thumbs.map(t => '<button type="button" data-lb-src="' + t.src + '" data-lb-cap="' + t.cap
@@ -1150,7 +1163,7 @@
     const pitch = THREE.MathUtils.degToRad(st.pitch != null ? st.pitch : S.defaultPitch), y = THREE.MathUtils.degToRad(yaw);
     const dir = lat.clone().multiplyScalar(Math.cos(y)).add(lon.clone().multiplyScalar(Math.sin(y)))
                   .multiplyScalar(Math.cos(pitch)).add(new THREE.Vector3(0, Math.sin(pitch), 0)).normalize();
-    const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf/2) * camera.aspect);
+    const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf/2) * openAspect());
     const dist = radius / Math.sin(Math.min(vf, hf) / 2) * S.fitMargin / (st.zoom || 1);
     return { pos: center.clone().add(dir.multiplyScalar(dist)), target: center };
   }
@@ -1162,6 +1175,19 @@
   }
   controls.addEventListener('start', () => { fly.t = 1; });   // the visitor takes over
 
+  /* ---------- keep the model centered in the part of the viewer the card doesn't cover ---------- */
+  let shift = 0, shiftTarget = 0;
+  function cardCover(){
+    const c = cards[cur];
+    if (!c || getComputedStyle(cardsEl).position !== 'absolute') return { px: 0, dir: 0 };   // phones: card sits below
+    return { px: c.offsetWidth + 16, dir: c.classList.contains('right') ? -1 : 1 };
+  }
+  const openAspect = () => (vp.clientWidth - cardCover().px) / Math.max(1, vp.clientHeight);
+  function applyShift(){
+    const w = vp.clientWidth, h = vp.clientHeight;
+    if (Math.abs(shift) < .5) camera.clearViewOffset(); else camera.setViewOffset(w, h, -shift, 0, w, h);
+  }
+
   function go(i, force){
     if (i === cur && !force) return;
     const first = cur === -1; cur = i; const st = steps[i];
@@ -1172,6 +1198,8 @@
     const focus = (st.focus || []).filter(k => parts[k]);
     Object.keys(parts).forEach(k => { parts[k].target = !focus.length || focus.includes(k) ? 1 : S.ghost.opacity; });
     aeroMode = st.aero || S.split.start; applyAero();   // each stop resets the aero view
+    const cc = cardCover(); shiftTarget = cc.dir * cc.px / 2;
+    if (first || reduced) { shift = shiftTarget; applyShift(); }
     flyTo(st, first);
   }
 
@@ -1212,6 +1240,7 @@
         x.m.opacity = x.op * p.o; x.m.depthWrite = fading ? false : x.dw;
       });
     });
+    if (Math.abs(shift - shiftTarget) > .5) { shift += (shiftTarget - shift) * Math.min(1, dt * 4); applyShift(); }
     controls.update();
     renderer.render(scene, camera);
   }
@@ -1221,6 +1250,7 @@
   function resize(){
     const w = vp.clientWidth, h = vp.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const cc = cardCover(); shiftTarget = cc.dir * cc.px / 2; shift = shiftTarget; applyShift();
   }
   new ResizeObserver(() => { resize(); }).observe(vp);
 
