@@ -22,8 +22,9 @@
        CAD renders with empty transparent margins are cropped on the page with class="crop"
        (width/left/top on the img). Re-export a render? Update those three numbers or drop the crop.
        REV12 screenshots (show up automatically once added to images/):
-                  gearbox-section.png, wheelhub-fea.png, upright-fea.png, cooling-loop.png,
-                  wheelhub-drawing.png + .pdf, upright-drawing.png + .pdf,
+                  unsprung-assy.png, wheelhub-fea-setup.png, wheelhub-fea.png, upright-fea.png,
+                  wheelhub-final.pdf, rear-upright-final.pdf  (PDFs are drawn on the page; no PNG needed),
+                  gearbox-section.png, cooling-loop.png,
                   chassis-frame.png, steering-rack-cover.png,
                   accumulator.png, inverter-enclosure.png, primary-bracket.png,
                   suspension.png, steering-angle-sensor.png
@@ -109,6 +110,7 @@
   .btn{display:inline-block;border:1px solid var(--text);padding:11px 20px;text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.05em;
        text-transform:uppercase;transition:background .2s,color .2s}
   .btn:hover{background:var(--cream);color:var(--bg)}
+  .email{font-size:.95rem;letter-spacing:.01em;color:var(--text);user-select:all}
   .slot{border:1px dashed var(--red);padding:16px 18px;color:var(--mute);background:rgba(208,80,74,.06)}
 
   /* ---------- results-style rows (highlights, awards) ---------- */
@@ -173,6 +175,9 @@
   .split.flip>:first-child{order:2}
   .split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}   /* image side keeps the wide column */
   .split h3{margin-bottom:18px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin-top:clamp(40px,5vw,64px)}
+  .twocol h3{margin-bottom:18px}
+  .wide-fig{margin-top:clamp(40px,5vw,64px)}
   /* justified rows: column widths follow each image's aspect ratio, so heights match and nothing is cropped */
   .jrow{display:grid;gap:14px;margin-top:14px}
   .jrow .fig{width:100%}
@@ -220,7 +225,24 @@
   .gal .wide{grid-column:1/-1}
   .gal .fig{aspect-ratio:4/3}
   .gal .wide .fig{aspect-ratio:21/9}
-  .gal .fig.sheet{aspect-ratio:1.414}
+  .gal .fig.sheet{aspect-ratio:1.294}
+  .gal .fig.sheet canvas{display:block;width:100%;height:100%;object-fit:contain}
+  .gal-stack{display:grid;gap:14px}
+  .gal-stack>.gal:not(:has(figure:not([hidden]))){display:none}
+  .zoomable{cursor:zoom-in}
+  /* full-screen viewer for figures and drawings */
+  .lb{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      padding:64px clamp(12px,3vw,40px) 28px;background:rgba(14,14,13,.96)}
+  .lb.on{display:flex}
+  .lb-media{max-width:100%;max-height:calc(100svh - 150px);display:flex;align-items:center;justify-content:center;overflow:auto}
+  .lb-media img,.lb-media canvas{display:block;max-width:min(1600px,94vw);max-height:calc(100svh - 150px);width:auto;height:auto}
+  .lb-media canvas{background:#fff}
+  .lb-cap{font-size:.74rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:center;max-width:80ch}
+  .lb-cap b{color:var(--text);font-weight:500}
+  .lb-close{position:absolute;top:20px;right:clamp(12px,3vw,40px);background:none;border:0;color:var(--text);cursor:pointer;font:inherit}
+  .card .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+  .card .thumbs button{aspect-ratio:4/3;padding:0;border:1px solid var(--rule);background:#fff;cursor:zoom-in;overflow:hidden}
+  .card .thumbs img{width:100%;height:100%;object-fit:contain;display:block}
 
   /* contact */
   .contact{margin-top:clamp(112px,13vw,184px);padding:0 0 clamp(32px,4vw,48px)}
@@ -232,7 +254,7 @@
   /* ---------- responsive ---------- */
   @media (max-width:960px){
     .hero-lede,.about-grid,.job,.sec-head .bar,.team-intro,.project-head .bar,.split,.shot-set,.contact .bar{grid-template-columns:1fr}
-    .split.flip{grid-template-columns:1fr}
+    .split.flip,.twocol{grid-template-columns:1fr}
     .split.flip>:first-child{order:0}
     .links a:not(.bracket){display:none}
   }
@@ -286,7 +308,7 @@
         <div class="actions">
           <a class="btn" href="#racing">See the work</a>
           <a class="bracket" href="https://www.linkedin.com/in/ethan-yliu/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="bracket" href="mailto:liuethan@engineering.upenn.edu">Email</a>
+          <span class="email">liuethan@engineering.upenn.edu</span>
         </div>
       </div>
     </div>
@@ -338,7 +360,7 @@
     </div>
 
     <article class="job" id="spacex">
-      <div class="fig wide" data-file="images/spacex.png"><img src="images/spacex.png" width="2951" height="3940" alt="Starship booster on the launch tower at Starbase" style="object-position:50% 30%" onerror="this.parentNode.classList.add('missing')"></div>
+      <div class="fig tall" data-file="images/spacex.png"><img src="images/spacex.png" width="2951" height="3940" alt="Starship booster on the launch tower at Starbase" style="object-position:50% 30%" onerror="this.parentNode.classList.add('missing')"></div>
       <div>
         <p class="label" style="margin-bottom:12px">Starbase, TX</p>
         <h3>SpaceX</h3>
@@ -396,7 +418,6 @@
         <div class="tools">
           <button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
           <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
-          <button type="button" class="mode" id="aeroMode">Aero: split</button>
           <button type="button" class="reset" id="zoomReset">Reset</button>
         </div>
         <p class="hint">Drag to rotate, right-drag to pan</p>
@@ -409,14 +430,24 @@
   <div class="wrap">
     <div class="shots">
       <div class="shot-set" id="shots-drivetrain">
-        <div><h4>Drivetrain</h4><p>Gearbox, FEA, drawings, and cooling.</p></div>
-        <div class="gal">
-          <figure class="wide"><div class="fig studio" data-file="images/gearbox-section.png"><img src="images/gearbox-section.png" alt="Planetary gearbox cross-section" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 1</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
-          <figure><div class="fig" data-file="images/wheelhub-fea.png"><img src="images/wheelhub-fea.png" alt="Wheelhub bolted-joint FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 2</b> Wheelhub bolted-joint FEA.</figcaption></figure>
-          <figure><div class="fig" data-file="images/upright-fea.png"><img src="images/upright-fea.png" alt="Upright bearing and bolt load FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 3</b> Upright bearing and bolt load FEA.</figcaption></figure>
-          <figure><div class="fig paper contain sheet" data-file="images/wheelhub-drawing.png"><img src="images/wheelhub-drawing.png" alt="Wheelhub GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 4</b> Wheelhub drawing. <a href="images/wheelhub-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-          <figure><div class="fig paper contain sheet" data-file="images/upright-drawing.png"><img src="images/upright-drawing.png" alt="Upright GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 5</b> Upright drawing. <a href="images/upright-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-          <figure class="wide"><div class="fig studio" data-file="images/cooling-loop.png"><img src="images/cooling-loop.png" alt="Motor and inverter cooling loop" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 6</b> Motor and inverter cooling loop.</figcaption></figure>
+        <div><h4>Drivetrain</h4><p>Bolted-joint FEA and release drawings for the wheelhub and upright. Click any figure to enlarge.</p></div>
+        <div class="gal-stack">
+          <div class="gal">
+            <figure class="wide"><div class="fig studio contain" style="aspect-ratio:16/9" data-file="images/unsprung-assy.png"><img src="images/unsprung-assy.png" alt="REV12 unsprung assembly: wheelhub, upright, gearbox and brake"></div><figcaption><b>Unsprung assembly.</b> In-wheel gearbox, wheelhub, upright, and brake.</figcaption></figure>
+          </div>
+          <div class="gal three">
+            <figure><div class="fig paper contain" data-file="images/wheelhub-fea-setup.png"><img src="images/wheelhub-fea-setup.png" alt="Wheelhub FEA setup with bearing loads and bolt pretension"></div><figcaption><b>Fig. 1</b> Wheelhub setup: bearing loads and 3&times; 11,934 N bolt pretension.</figcaption></figure>
+            <figure><div class="fig paper contain" data-file="images/wheelhub-fea.png"><img src="images/wheelhub-fea.png" alt="Wheelhub von Mises stress result"></div><figcaption><b>Fig. 2</b> Wheelhub von Mises stress, 549 MPa peak.</figcaption></figure>
+            <figure><div class="fig paper contain" data-file="images/upright-fea.png"><img src="images/upright-fea.png" alt="Upright bearing and bolt load FEA"></div><figcaption><b>Fig. 3</b> Upright under 15.8 kN bearing and bolt loads.</figcaption></figure>
+          </div>
+          <div class="gal">
+            <figure class="drawing" data-pdf="images/wheelhub-final.pdf"><div class="fig paper sheet" data-file="images/wheelhub-final.pdf"><canvas aria-label="Wheelhub GD&amp;T drawing"></canvas></div><figcaption><b>Fig. 4</b> Wheelhub drawing, AL 7075-T6. <a href="images/wheelhub-final.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+            <figure class="drawing" data-pdf="images/rear-upright-final.pdf"><div class="fig paper sheet" data-file="images/rear-upright-final.pdf"><canvas aria-label="Rear upright GD&amp;T drawing"></canvas></div><figcaption><b>Fig. 5</b> Rear upright drawing. <a href="images/rear-upright-final.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+          </div>
+          <div class="gal">
+            <figure><div class="fig studio" data-file="images/gearbox-section.png"><img src="images/gearbox-section.png" alt="Planetary gearbox cross-section"></div><figcaption><b>Fig. 6</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
+            <figure><div class="fig studio" data-file="images/cooling-loop.png"><img src="images/cooling-loop.png" alt="Motor and inverter cooling loop"></div><figcaption><b>Fig. 7</b> Motor and inverter cooling loop.</figcaption></figure>
+          </div>
         </div>
       </div>
       <div class="shot-set" id="shots-chassis">
@@ -493,7 +524,12 @@
         </div>
       </div>
 
-      <div class="split">
+      <div class="jrow" style="grid-template-columns:.75fr 1.473fr;margin-top:0">
+          <figure><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.png"><img src="images/drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
+          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
+      </div>
+
+      <div class="twocol">
         <div>
           <h3>CFD and competition-point targets</h3>
           <ul class="bul">
@@ -502,13 +538,6 @@
             <li>Used a <b>2D genetic algorithm</b> to find the minimal-drag configuration; delta-velocity CFD confirmed the gain on the Endurance track.</li>
           </ul>
         </div>
-        <figure>
-          <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.png"><img src="images/drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
-          <figcaption><b>CFD.</b> Velocity streamlines over the car.</figcaption>
-        </figure>
-      </div>
-
-      <div class="split flip">
         <div>
           <h3>800 psi pneumatic actuation</h3>
           <ul class="bul">
@@ -518,11 +547,12 @@
           </ul>
           <p class="tags"><span>Pneumatics</span><span>Genetic algorithm</span><span>CFD</span><span>Linkage design</span></p>
         </div>
-        <div class="jrow" style="grid-template-columns:1.473fr .75fr;margin-top:0">
-          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
-          <figure><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.png"><img src="images/drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
-        </div>
       </div>
+
+      <figure class="wide-fig">
+          <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.png"><img src="images/drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
+          <figcaption><b>CFD.</b> Velocity streamlines over the car.</figcaption>
+        </figure>
     </div>
   </div>
 </section>
@@ -549,7 +579,7 @@
     <div class="bar">
       <p class="lede">Open to mechanical design, structures, and vehicle or aero engineering roles.</p>
       <div class="actions">
-        <a class="btn" href="mailto:liuethan@engineering.upenn.edu">Email me</a>
+        <span class="email">liuethan@engineering.upenn.edu</span>
         <a class="bracket" href="https://www.linkedin.com/in/ethan-yliu/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
@@ -560,6 +590,12 @@
     </div>
   </div>
 </footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <button type="button" class="lb-close bracket" id="lbClose">Close</button>
+  <div class="lb-media" id="lbMedia"></div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -593,13 +629,14 @@
                   height). If it comes out on its side, set up to 'x', 'y' or 'z'; if upside down,
                   set flipUp to true. flipSide swaps which half shows the aero.
      steps[]      One per scroll stop. The camera frames the focus subsystems automatically and
-                  fades the rest of the car to ghostOpacity.
+                  turns the rest of the car into a grey x-ray (ghost).
                     focus   keys from files ([] = whole car)
                     yaw     OPTIONAL degrees around the car (0 = side view, 90 = end view)
                     pitch   OPTIONAL degrees above the horizon
                     zoom    OPTIONAL multiplier (1.5 = closer)
                     aero    OPTIONAL 'split' | 'full' | 'off' for this stop (default: split.start)
                     label, title, bullets, shots   the pop-up card
+                    thumbs  OPTIONAL small images on the card, each { src, cap }; click to enlarge
      ===================================================================== */
   var STAGE = {
     files: {
@@ -609,6 +646,10 @@
       accumulator: 'accum_top.glb',
       suspension:  'sus_top.glb'
     },
+    // Backup location for the .glb files. GitHub Pages can't serve files stored with Git LFS,
+    // so the page fetches them from GitHub's LFS download address instead. Set to '' once the
+    // .glb files are committed normally (not through LFS).
+    lfsBase: 'https://media.githubusercontent.com/media/ythanliu/portfolio/main/',
     split:  { file: 'aero', side: 1, start: 'split' },
     orient: { up: 'auto', flipUp: false, flipSide: false },
     fov: 30,              // camera lens, degrees
@@ -616,7 +657,20 @@
     defaultPitch: 30,
     fitMargin: 1.05,      // >1 leaves room around the framed subsystem
     minFrame: 0.5,        // smallest view, as a fraction of the whole car, so small parts keep some context
-    ghostOpacity: 0.1,    // how visible the other subsystems stay at a subsystem stop
+    ghost: { color: '#b9bab3', opacity: 0.12 },   // other subsystems at a subsystem stop: plain grey x-ray
+    // Replace a subsystem's exported materials with a single finish, to fix colors the export lost
+    // or to make subsystems easier to tell apart. null = keep what SolidWorks exported.
+    // Fields: color, roughness, metalness, clearcoat (0-1, a lacquer layer, good for carbon).
+    looks: {
+      aero:        { color: '#26262a', roughness: 0.38, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.15 },   // carbon fiber
+      drivetrain:  null,
+      di:          null,
+      accumulator: null,
+      suspension:  null
+    },
+    // Subsystems exported for one side only: 'copy' adds a mirrored copy on the other side,
+    // 'flip' moves the part to the other side instead.
+    mirror: { suspension: 'copy' },
     flySeconds: 1.3,      // camera move time between stops
     exposure: 1.0,
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
@@ -629,6 +683,9 @@
           'Owned timelines, supplier procurement, BOM, and engineering risk from concept to track.'
         ] },
       { label:'Drivetrain', focus:['drivetrain'], shots:'shots-drivetrain',
+        thumbs:[ { src:'images/wheelhub-fea-setup.png', cap:'Wheelhub FEA setup: bearing loads and bolt pretension' },
+                 { src:'images/wheelhub-fea.png',       cap:'Wheelhub von Mises stress, 549 MPa peak' },
+                 { src:'images/upright-fea.png',        cap:'Upright under 15.8 kN bearing and bolt loads' } ],
         title:'Modular in-wheel planetary gearboxes',
         bullets:[
           'Conceptualized a fully modular <b>1.5-stage planetary gearbox</b> for custom in-wheel packaging, with complete assembly and disassembly.',
@@ -666,7 +723,7 @@
 
   /* missing images: show a labelled box, or hide the figure (and an empty screenshot set) */
   function markMissing(im){
-    var fig = im.parentNode; fig.classList.add('missing');
+    var fig = im.closest('.fig'); fig.classList.add('missing');
     if(SHOW_MISSING_IMAGES) return;
     var holder = im.closest('.shot-set figure'); if(!holder) return;
     holder.hidden = true;
@@ -680,6 +737,75 @@
     im.onerror = function(){ markMissing(im); };
     if(im.complete && im.naturalWidth === 0) markMissing(im);
   });
+
+  /* ---------- PDF drawings: the first sheet is drawn on the page with PDF.js ---------- */
+  var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+  var pdfLib = null, pdfDocs = {};
+  function loadPdfjs(){
+    if(pdfLib) return pdfLib;
+    pdfLib = new Promise(function(res, rej){
+      var sc = document.createElement('script'); sc.src = PDFJS + 'pdf.min.js';
+      sc.onload = function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; res(window.pdfjsLib); };
+      sc.onerror = rej; document.head.appendChild(sc);
+    });
+    return pdfLib;
+  }
+  function renderPdf(url, canvas, cssWidth){
+    return loadPdfjs().then(function(lib){
+      if(!pdfDocs[url]) pdfDocs[url] = lib.getDocument(url).promise;
+      return pdfDocs[url];
+    }).then(function(doc){ return doc.getPage(1); }).then(function(page){
+      var v1 = page.getViewport({ scale: 1 });
+      var vp = page.getViewport({ scale: cssWidth * Math.min(window.devicePixelRatio || 1, 2) / v1.width });
+      canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+      return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise.then(function(){ return v1.width / v1.height; });
+    });
+  }
+  var drawings = [].slice.call(document.querySelectorAll('figure.drawing'));
+  function drawSheet(figEl){
+    if(figEl._drawn) return; figEl._drawn = true;
+    var box = figEl.querySelector('.fig'), cv = box.querySelector('canvas');
+    renderPdf(figEl.dataset.pdf, cv, Math.max(box.clientWidth, 320) * 1.5)
+      .then(function(ratio){ box.style.aspectRatio = ratio; })
+      .catch(function(){ markMissing(cv); });
+  }
+  if('IntersectionObserver' in window){
+    var dio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ drawSheet(e.target); dio.unobserve(e.target); } }); }, { rootMargin: '800px 0px' });
+    drawings.forEach(function(d){ dio.observe(d); });
+  } else drawings.forEach(drawSheet);
+
+  /* ---------- lightbox: click a figure, drawing or card thumbnail to enlarge ---------- */
+  (function(){
+    var lb = document.getElementById('lightbox'), media = document.getElementById('lbMedia'), cap = document.getElementById('lbCap');
+    var lastFocus = null;
+    function open(html, captionHtml){
+      lastFocus = document.activeElement;
+      media.innerHTML = ''; if(typeof html === 'string') media.innerHTML = html; else media.appendChild(html);
+      cap.innerHTML = captionHtml || ''; lb.classList.add('on'); document.getElementById('lbClose').focus();
+    }
+    function close(){ lb.classList.remove('on'); media.innerHTML = ''; if(lastFocus) lastFocus.focus(); }
+    window.openLightbox = open;
+    document.getElementById('lbClose').addEventListener('click', close);
+    lb.addEventListener('click', function(e){ if(e.target === lb || e.target === media) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('on')) close(); });
+
+    function captionOf(fig){ var fc = fig && fig.querySelector('figcaption'); return fc ? fc.innerHTML : ''; }
+    document.querySelectorAll('section figure .fig').forEach(function(f){ f.classList.add('zoomable'); });
+    document.addEventListener('click', function(e){
+      var th = e.target.closest('[data-lb-src]');
+      if(th){ open('<img src="' + th.dataset.lbSrc + '" alt="">', th.dataset.lbCap); return; }
+      var f = e.target.closest('section figure .fig'); if(!f || f.classList.contains('missing') || e.target.closest('a')) return;
+      var fig = f.closest('figure');
+      if(fig.classList.contains('drawing')){
+        var cv = document.createElement('canvas');
+        open(cv, captionOf(fig));
+        renderPdf(fig.dataset.pdf, cv, Math.min(1600, window.innerWidth * 0.94));
+      } else {
+        var img = f.querySelector('img'); if(!img) return;
+        open('<img src="' + img.currentSrc + '" alt="' + (img.alt || '').replace(/"/g, '&quot;') + '">', captionOf(fig));
+      }
+    });
+  })();
 </script>
 <script type="importmap">
 { "imports": {
@@ -699,7 +825,7 @@
   const S = window.STAGE, steps = S.steps, n = steps.length;
   const $ = id => document.getElementById(id);
   const vp = $('viewport'), wrap = $('stageWrap'), pin = wrap.querySelector('.stage-pin');
-  const chipsEl = $('chips'), cardsEl = $('cards'), bar = $('progress'), statusEl = $('status'), aeroBtn = $('aeroMode');
+  const chipsEl = $('chips'), cardsEl = $('cards'), bar = $('progress'), statusEl = $('status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smallScreen = matchMedia('(max-width:760px)');
   let cur = -1, ready = false;
@@ -712,6 +838,8 @@
     const c = document.createElement('div'); c.className = 'card';
     c.innerHTML = '<p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
       + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+      + (st.thumbs ? '<div class="thumbs">' + st.thumbs.map(t => '<button type="button" data-lb-src="' + t.src + '" data-lb-cap="' + t.cap
+          + '"><img src="' + t.src + '" alt="" loading="lazy" onerror="this.parentNode.hidden=true"></button>').join('') + '</div>' : '')
       + (st.shots ? '<a class="bracket" href="#' + st.shots + '">See screenshots</a>' : '');
     cardsEl.appendChild(c); cards.push(c);
   });
@@ -771,25 +899,43 @@
   if (location.protocol === 'file:') {
     setStatus('Open this page from GitHub Pages or a local server to load the 3D model');
   } else {
-    Promise.all(keys.map(k => new Promise(res => loader.load(S.files[k], g => {
-      const mats = [];
+    /* Try the file next to index.html first. If that fails (GitHub Pages serves only a pointer
+       for files stored with Git LFS), try the same file at lfsBase. */
+    const bytes = {};
+    const progress = (k, e) => {
+      bytes[k] = e; const v = Object.values(bytes);
+      const got = v.reduce((a, x) => a + x.loaded, 0), all = v.reduce((a, x) => a + (x.total || 0), 0);
+      setStatus(v.length === keys.length && all ? 'Loading 3D model ' + Math.min(99, Math.round(got / all * 100)) + '%'
+                                                : 'Loading 3D model, ' + (got / 1048576).toFixed(0) + ' MB');
+    };
+    const tryLoad = (k, urls, ok, fail) => loader.load(urls[0], ok, e => progress(k, e),
+      () => urls.length > 1 ? tryLoad(k, urls.slice(1), ok, fail) : fail());
+    Promise.all(keys.map(k => new Promise(res => tryLoad(k, [S.files[k]].concat(S.lfsBase ? [S.lfsBase + S.files[k]] : []), g => {
+      const look = S.looks && S.looks[k] ? new THREE.MeshPhysicalMaterial(S.looks[k]) : null;
+      const seen = new Set(), mats = [];
       g.scene.traverse(o => {
         if (!o.isMesh) return;
-        o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
+        o.material = look ? (Array.isArray(o.material) ? o.material.map(() => look) : look)
+                          : (Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone());
         [].concat(o.material).forEach(m => {
+          if (seen.has(m)) return; seen.add(m);
           if (k === S.split.file) m.side = THREE.DoubleSide;   // cut shells stay solid-looking
           mats.push({ m, op: m.opacity, tr: m.transparent, dw: m.depthWrite });
         });
       });
-      parts[k] = { group: g.scene, mats, o: 1, target: 1 };
+      const ghostMat = new THREE.MeshStandardMaterial({ color: S.ghost.color, roughness: .9, metalness: 0,
+                                                        transparent: true, depthWrite: false, side: THREE.DoubleSide });
+      parts[k] = { groups: [g.scene], mats, ghostMat, meshes: [], ghosted: false, o: 1, target: 1 };
       car.add(g.scene);
-      setStatus('Loading 3D model ' + (++loaded) + ' / ' + keys.length); res();
-    }, undefined, () => { failed.push(S.files[k]); res(); })))).then(onLoaded);
+      loaded++; res();
+    }, () => { failed.push(S.files[k]); res(); })))).then(onLoaded);
   }
 
   function onLoaded(){
     if (!Object.keys(parts).length) { setStatus('Could not load ' + failed.join(', ')); return; }
     orient();
+    mirrorParts();
+    Object.values(parts).forEach(p => p.groups.forEach(g => g.traverse(o => { if (o.isMesh) p.meshes.push({ mesh: o, orig: o.material }); })));
     applyAero();
     ready = true;
     setStatus(failed.length ? 'Missing: ' + failed.join(', ') : '');
@@ -822,21 +968,31 @@
     keyLight.position.set(carRadius * 2, carRadius * 3, carRadius * 1.5);
   }
 
-  function applyAero(){
-    const a = parts[S.split.file]; aeroBtn.textContent = { split:'Aero: split', full:'Aero: on', off:'Aero: off' }[aeroMode];
-    if (!a) { aeroBtn.hidden = true; return; }
-    a.group.visible = aeroMode !== 'off';
-    a.mats.forEach(x => { x.m.clippingPlanes = aeroMode === 'split' ? [clipPlane] : []; x.m.needsUpdate = true; });
+  /* Copy (or move) one-sided subsystems to the other side of the centerline */
+  function mirrorParts(){
+    Object.entries(S.mirror || {}).forEach(([k, mode]) => {
+      const p = parts[k]; if (!p || !mode) return;
+      const holder = new THREE.Group(), inner = new THREE.Group();
+      holder.scale.set(lat.x ? -1 : 1, 1, lat.z ? -1 : 1);            // reflect across the centerline
+      inner.position.copy(car.position); inner.rotation.copy(car.rotation);
+      holder.add(inner); scene.add(holder);
+      if (mode === 'flip') { inner.add(p.groups[0]); }
+      else { const c = p.groups[0].clone(true); inner.add(c); p.groups.push(c); }
+    });
   }
-  aeroBtn.addEventListener('click', () => {
-    aeroMode = { split:'full', full:'off', off:'split' }[aeroMode]; applyAero();
-  });
+
+  function applyAero(){
+    const a = parts[S.split.file]; if (!a) return;
+    a.groups.forEach(g => { g.visible = aeroMode !== 'off'; });
+    const planes = aeroMode === 'split' ? [clipPlane] : [];
+    a.mats.map(x => x.m).concat(a.ghostMat).forEach(m => { m.clippingPlanes = planes; m.needsUpdate = true; });
+  }
 
   /* ---------- camera stops: framed automatically from each subsystem's bounding box ---------- */
   const fly = { t: 1, p0: new THREE.Vector3(), p1: new THREE.Vector3(), q0: new THREE.Vector3(), q1: new THREE.Vector3() };
   function stopFor(st){
     const ks = (st.focus || []).filter(k => parts[k]);
-    const box = new THREE.Box3(); (ks.length ? ks : Object.keys(parts)).forEach(k => box.expandByObject(parts[k].group));
+    const box = new THREE.Box3(); (ks.length ? ks : Object.keys(parts)).forEach(k => parts[k].groups.forEach(g => box.expandByObject(g)));
     const center = box.getCenter(new THREE.Vector3());
     const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, carRadius * S.minFrame);
     let yaw = st.yaw;
@@ -868,7 +1024,7 @@
     cards.forEach((c,k) => c.classList.toggle('on', k === i));
     if (!ready) return;
     const focus = (st.focus || []).filter(k => parts[k]);
-    Object.keys(parts).forEach(k => { parts[k].target = !focus.length || focus.includes(k) ? 1 : S.ghostOpacity; });
+    Object.keys(parts).forEach(k => { parts[k].target = !focus.length || focus.includes(k) ? 1 : S.ghost.opacity; });
     aeroMode = st.aero || S.split.start; applyAero();   // each stop resets the aero view
     flyTo(st, first);
   }
@@ -897,11 +1053,17 @@
     Object.values(parts).forEach(p => {
       if (Math.abs(p.o - p.target) < .002) { if (p.o === p.target) return; p.o = p.target; }
       else p.o += (p.target - p.o) * Math.min(1, dt * 6);
-      const ghost = p.o < .999;
+      const useGhost = p.o <= .5;
+      if (useGhost !== p.ghosted) {
+        p.ghosted = useGhost;
+        p.meshes.forEach(x => { x.mesh.material = useGhost ? (Array.isArray(x.orig) ? x.orig.map(() => p.ghostMat) : p.ghostMat) : x.orig; });
+      }
+      if (useGhost) { p.ghostMat.opacity = p.o; return; }
+      const fading = p.o < .999;
       p.mats.forEach(x => {
-        const wantTr = ghost || x.tr;
+        const wantTr = fading || x.tr;
         if (x.m.transparent !== wantTr) { x.m.transparent = wantTr; x.m.needsUpdate = true; }
-        x.m.opacity = x.op * p.o; x.m.depthWrite = ghost ? p.o > .5 : x.dw;
+        x.m.opacity = x.op * p.o; x.m.depthWrite = fading ? false : x.dw;
       });
     });
     controls.update();
