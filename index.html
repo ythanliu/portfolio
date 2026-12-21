@@ -15,9 +15,12 @@
   1. YOUR WRITING: dashed red boxes marked class="slot". Replace the text, then delete class="slot".
        - Hero intro        (search: HERO INTRO)
        - About paragraphs  (search: ABOUT SLOT)
-  2. IMAGES live in /images. A missing file shows a labelled placeholder naming the file it expects.
-       Included:  rev11-car, spacex, relativity, full-package, sw-full, rw, front-wing-interwing,
-                  drs-streamlines, drs-cad, drs-finalassy   (all .webp)
+  2. IMAGES are PNGs in the same folder as this file (repo root). A missing file is hidden, or shows
+     a labelled box when SHOW_MISSING_IMAGES = true.
+       In use:    rev11-aero, spacex, relativity, full package.7, SW_full, RW, front wing interwing,
+                  drs-streamlines, drs-cad, drs-finalassy
+       CAD renders with empty transparent margins are cropped on the page with class="crop"
+       (width/left/top on the img). Re-export a render? Update those three numbers or drop the crop.
        Still needed for REV12 (PNG is fine):
                   rev12-full.png  (or a .glb model, see STAGE below)
                   gearbox-section.png, wheelhub-fea.png, upright-fea.png, cooling-loop.png,
@@ -27,7 +30,7 @@
                   suspension.png, steering-angle-sensor.png
      Missing screenshots are hidden. Set SHOW_MISSING_IMAGES = true (bottom of file) to see what's still needed.
   3. REV12 SCROLL VIEWER: every tunable is in the STAGE object near the bottom of this file.
-     A .glb model only loads when the site is served (hosted, or `python3 -m http.server` locally),
+     A .glb model only loads when the site is served (GitHub Pages, or `python3 -m http.server` locally),
      not when index.html is opened by double-clicking. Images work either way.
   ==================================================================
 -->
@@ -89,6 +92,7 @@
   .fig.studio{background:var(--studio)}
   .fig.studio img,.fig.contain img{object-fit:contain}
   .fig.paper{background:#fff}
+  .fig img.crop{position:absolute;height:auto;max-width:none;object-fit:fill}   /* shows only the part, not the empty margin of the PNG */
   .fig.missing{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);
     background:repeating-linear-gradient(135deg,#121211 0 14px,#191918 14px 15px);outline:1px dashed #3a3a37;outline-offset:-1px}
   .fig.missing img{display:none}
@@ -167,6 +171,7 @@
   .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
   .split+.split{margin-top:clamp(48px,6vw,80px)}
   .split.flip>:first-child{order:2}
+  .split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}   /* image side keeps the wide column */
   .split h3{margin-bottom:18px}
   /* justified rows: column widths follow each image's aspect ratio, so heights match and nothing is cropped */
   .jrow{display:grid;gap:14px;margin-top:14px}
@@ -233,6 +238,7 @@
   /* ---------- responsive ---------- */
   @media (max-width:960px){
     .hero-lede,.about-grid,.job,.sec-head .bar,.team-intro,.project-head .bar,.split,.shot-set,.contact .bar{grid-template-columns:1fr}
+    .split.flip{grid-template-columns:1fr}
     .split.flip>:first-child{order:0}
     .links a:not(.bracket){display:none}
   }
@@ -292,7 +298,7 @@
     </div>
 
     <figure class="hero-car">
-      <div class="fig shade" data-file="images/rev11-car.webp"><img src="images/rev11-car.webp" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026. I led its aero package.</span></div>
+      <div class="fig shade" data-file="rev11-aero.png"><img src="rev11-aero.png" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026. I led its aero package.</span></div>
     </figure>
 
     <div class="results">
@@ -338,7 +344,7 @@
     </div>
 
     <article class="job" id="spacex">
-      <div class="fig wide" data-file="images/spacex.webp"><img src="images/spacex.webp" width="1600" height="2136" alt="Starship booster on the launch tower at Starbase" style="object-position:50% 30%" onerror="this.parentNode.classList.add('missing')"></div>
+      <div class="fig wide" data-file="spacex.png"><img src="spacex.png" width="2951" height="3940" alt="Starship booster on the launch tower at Starbase" style="object-position:50% 30%" onerror="this.parentNode.classList.add('missing')"></div>
       <div>
         <p class="label" style="margin-bottom:12px">Starbase, TX</p>
         <h3>SpaceX</h3>
@@ -347,7 +353,7 @@
     </article>
 
     <article class="job" id="relativity">
-      <div class="fig tall" data-file="images/relativity.webp"><img src="images/relativity.webp" width="918" height="1285" alt="Propulsion hardware in a Relativity Space production bay" style="object-position:50% 40%" onerror="this.parentNode.classList.add('missing')"></div>
+      <div class="fig tall" data-file="relativity.png"><img src="relativity.png" width="918" height="1285" alt="Propulsion hardware in a Relativity Space production bay" style="object-position:50% 40%" onerror="this.parentNode.classList.add('missing')"></div>
       <div>
         <p class="label" style="margin-bottom:12px">Long Beach, CA<span style="margin:0 .7em;opacity:.6">/</span>May&ndash;Aug 2026</p>
         <h3>Relativity Space</h3>
@@ -414,34 +420,34 @@
       <div class="shot-set" id="shots-drivetrain">
         <div><h4>Drivetrain</h4><p>Gearbox, FEA, drawings, and cooling.</p></div>
         <div class="gal">
-          <figure class="wide"><div class="fig studio" data-file="images/gearbox-section.png"><img src="images/gearbox-section.png" alt="Planetary gearbox cross-section" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 1</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
-          <figure><div class="fig" data-file="images/wheelhub-fea.png"><img src="images/wheelhub-fea.png" alt="Wheelhub bolted-joint FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 2</b> Wheelhub bolted-joint FEA.</figcaption></figure>
-          <figure><div class="fig" data-file="images/upright-fea.png"><img src="images/upright-fea.png" alt="Upright bearing and bolt load FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 3</b> Upright bearing and bolt load FEA.</figcaption></figure>
-          <figure><div class="fig paper contain sheet" data-file="images/wheelhub-drawing.png"><img src="images/wheelhub-drawing.png" alt="Wheelhub GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 4</b> Wheelhub drawing. <a href="images/wheelhub-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-          <figure><div class="fig paper contain sheet" data-file="images/upright-drawing.png"><img src="images/upright-drawing.png" alt="Upright GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 5</b> Upright drawing. <a href="images/upright-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-          <figure class="wide"><div class="fig studio" data-file="images/cooling-loop.png"><img src="images/cooling-loop.png" alt="Motor and inverter cooling loop" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 6</b> Motor and inverter cooling loop.</figcaption></figure>
+          <figure class="wide"><div class="fig studio" data-file="gearbox-section.png"><img src="gearbox-section.png" alt="Planetary gearbox cross-section" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 1</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
+          <figure><div class="fig" data-file="wheelhub-fea.png"><img src="wheelhub-fea.png" alt="Wheelhub bolted-joint FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 2</b> Wheelhub bolted-joint FEA.</figcaption></figure>
+          <figure><div class="fig" data-file="upright-fea.png"><img src="upright-fea.png" alt="Upright bearing and bolt load FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 3</b> Upright bearing and bolt load FEA.</figcaption></figure>
+          <figure><div class="fig paper contain sheet" data-file="wheelhub-drawing.png"><img src="wheelhub-drawing.png" alt="Wheelhub GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 4</b> Wheelhub drawing. <a href="wheelhub-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+          <figure><div class="fig paper contain sheet" data-file="upright-drawing.png"><img src="upright-drawing.png" alt="Upright GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 5</b> Upright drawing. <a href="upright-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+          <figure class="wide"><div class="fig studio" data-file="cooling-loop.png"><img src="cooling-loop.png" alt="Motor and inverter cooling loop" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 6</b> Motor and inverter cooling loop.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-chassis">
         <div><h4>Driver interface and chassis</h4></div>
         <div class="gal">
-          <figure><div class="fig studio" data-file="images/chassis-frame.png"><img src="images/chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
-          <figure><div class="fig studio" data-file="images/steering-rack-cover.png"><img src="images/steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
+          <figure><div class="fig studio" data-file="chassis-frame.png"><img src="chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
+          <figure><div class="fig studio" data-file="steering-rack-cover.png"><img src="steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-accumulator">
         <div><h4>Accumulator</h4></div>
         <div class="gal three">
-          <figure><div class="fig studio" data-file="images/accumulator.png"><img src="images/accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
-          <figure><div class="fig studio" data-file="images/inverter-enclosure.png"><img src="images/inverter-enclosure.png" alt="Inverter enclosure" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 10</b> Inverter enclosure.</figcaption></figure>
-          <figure><div class="fig studio" data-file="images/primary-bracket.png"><img src="images/primary-bracket.png" alt="Primary bracket" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 11</b> Primary bracket.</figcaption></figure>
+          <figure><div class="fig studio" data-file="accumulator.png"><img src="accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
+          <figure><div class="fig studio" data-file="inverter-enclosure.png"><img src="inverter-enclosure.png" alt="Inverter enclosure" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 10</b> Inverter enclosure.</figcaption></figure>
+          <figure><div class="fig studio" data-file="primary-bracket.png"><img src="primary-bracket.png" alt="Primary bracket" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 11</b> Primary bracket.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-suspension">
         <div><h4>Suspension</h4></div>
         <div class="gal">
-          <figure><div class="fig studio" data-file="images/suspension.png"><img src="images/suspension.png" alt="Tie-rod linkage" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 12</b> Tie-rod linkage.</figcaption></figure>
-          <figure><div class="fig studio" data-file="images/steering-angle-sensor.png"><img src="images/steering-angle-sensor.png" alt="Steering angle sensor mount" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 13</b> Steering angle sensor.</figcaption></figure>
+          <figure><div class="fig studio" data-file="suspension.png"><img src="suspension.png" alt="Tie-rod linkage" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 12</b> Tie-rod linkage.</figcaption></figure>
+          <figure><div class="fig studio" data-file="steering-angle-sensor.png"><img src="steering-angle-sensor.png" alt="Steering angle sensor mount" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 13</b> Steering angle sensor.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -473,15 +479,15 @@
           </div>
         </div>
         <figure>
-          <div class="fig studio" style="aspect-ratio:1.129" data-file="images/full-package.webp"><img src="images/full-package.webp" width="823" height="729" alt="REV11 aero package, exploded view" onerror="this.parentNode.classList.add('missing')"></div>
+          <div class="fig studio" style="aspect-ratio:1.129" data-file="full package.7.png"><img class="crop" src="full%20package.7.png" width="1920" height="890" style="width:233.29%;left:-69.87%;top:-5.76%" alt="REV11 aero package, exploded view" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>Full package.</b> Rear wing lifted off the bodywork, side wings, and front wing.</figcaption>
         </figure>
       </div>
 
       <div class="jrow" style="grid-template-columns:1.597fr 1.202fr 2.088fr;margin-top:clamp(28px,4vw,48px)">
-        <figure><div class="fig studio" style="aspect-ratio:1.597" data-file="images/sw-full.webp"><img src="images/sw-full.webp" width="1311" height="821" alt="REV11 side wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Side wing.</figcaption></figure>
-        <figure><div class="fig studio" style="aspect-ratio:1.202" data-file="images/rw.webp"><img src="images/rw.webp" width="904" height="752" alt="REV11 rear wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Rear wing.</figcaption></figure>
-        <figure><div class="fig studio" style="aspect-ratio:2.088" data-file="images/front-wing-interwing.webp"><img src="images/front-wing-interwing.webp" width="2000" height="958" alt="REV11 front wing and interwing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Front wing and interwing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.597" data-file="SW_full.png"><img class="crop" src="SW_full.png" width="1920" height="821" style="width:146.45%;left:-26.32%;top:0" alt="REV11 side wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Side wing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.202" data-file="RW.png"><img class="crop" src="RW.png" width="1920" height="821" style="width:212.39%;left:-52.77%;top:0" alt="REV11 rear wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Rear wing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:2.088" data-file="front wing interwing.png"><img class="crop" src="front%20wing%20interwing.png" width="7680" height="3521" style="width:104.53%;left:0;top:0" alt="REV11 front wing and interwing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Front wing and interwing.</figcaption></figure>
       </div>
     </div>
 
@@ -506,7 +512,7 @@
           </ul>
         </div>
         <figure>
-          <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.webp"><img src="images/drs-streamlines.webp" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
+          <div class="fig paper" style="aspect-ratio:2.154" data-file="drs-streamlines.png"><img src="drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>CFD.</b> Velocity streamlines over the car.</figcaption>
         </figure>
       </div>
@@ -522,8 +528,8 @@
           <p class="tags"><span>Pneumatics</span><span>Genetic algorithm</span><span>CFD</span><span>Linkage design</span></p>
         </div>
         <div class="jrow" style="grid-template-columns:1.473fr .75fr;margin-top:0">
-          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.webp"><img src="images/drs-cad.webp" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
-          <figure><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.webp"><img src="images/drs-finalassy.webp" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
+          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="drs-cad.png"><img src="drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
+          <figure><div class="fig" style="aspect-ratio:.75" data-file="drs-finalassy.png"><img src="drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -602,7 +608,7 @@
   var SHOW_MISSING_IMAGES = false;
 
   var STAGE = {
-    base: { img: 'images/rev12-full.png', model: '' },
+    base: { img: 'rev12-full.png', model: '' },
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
     fitPadding: 0.9,      // how much of the frame the image fills at zoom 1
     maxZoom: 5,           // limit for the + button and pinch
