@@ -230,6 +230,13 @@
   .gal-stack{display:grid;gap:14px}
   .gal-stack>.gal:not(:has(figure:not([hidden]))){display:none}
   .zoomable{cursor:zoom-in}
+  /* subsystem sections fade in when scrolled to and out when scrolled past (class added by script) */
+  .reveal{opacity:0;transform:translateY(48px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.above{transform:translateY(-48px)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal figure{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+                 transition-delay:calc(var(--i, 0) * 70ms)}
+  .reveal.in figure{opacity:1;transform:none}
   /* full-screen viewer for figures and drawings */
   .lb{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
       padding:64px clamp(12px,3vw,40px) 28px;background:rgba(14,14,13,.96)}
@@ -364,6 +371,7 @@
       <div>
         <p class="label" style="margin-bottom:12px">Starbase, TX</p>
         <h3>SpaceX</h3>
+        <p class="when caps">Booster Structures</p>
         <p class="badge">Incoming Summer 2027</p>
       </div>
     </article>
@@ -441,20 +449,13 @@
             <figure><div class="fig paper contain" data-file="images/upright-fea.png"><img src="images/upright-fea.png" alt="Upright bearing and bolt load FEA"></div><figcaption><b>Fig. 3</b> Upright under 15.8 kN bearing and bolt loads.</figcaption></figure>
           </div>
           <div class="gal">
-            <figure class="drawing" data-pdf="images/wheelhub-final.pdf"><div class="fig paper sheet" data-file="images/wheelhub-final.pdf"><canvas aria-label="Wheelhub GD&amp;T drawing"></canvas></div><figcaption><b>Fig. 4</b> Wheelhub drawing, AL 7075-T6. <a href="images/wheelhub-final.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-            <figure class="drawing" data-pdf="images/rear-upright-final.pdf"><div class="fig paper sheet" data-file="images/rear-upright-final.pdf"><canvas aria-label="Rear upright GD&amp;T drawing"></canvas></div><figcaption><b>Fig. 5</b> Rear upright drawing. <a href="images/rear-upright-final.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+            <figure class="drawing" data-pdf="images/wheelhub-final.pdf" data-page="2"><div class="fig paper sheet" data-file="images/wheelhub-final.pdf"><canvas aria-label="Wheelhub GD&amp;T drawing"></canvas></div><figcaption><b>Fig. 4</b> Wheelhub drawing, AL 7075-T6. <a href="images/wheelhub-final.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+            <figure class="drawing" data-pdf="images/rear-upright-final.pdf" data-page="2"><div class="fig paper sheet" data-file="images/rear-upright-final.pdf"><canvas aria-label="Rear upright GD&amp;T drawing"></canvas></div><figcaption><b>Fig. 5</b> Rear upright drawing. <a href="images/rear-upright-final.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
           </div>
           <div class="gal">
             <figure><div class="fig studio" data-file="images/gearbox-section.png"><img src="images/gearbox-section.png" alt="Planetary gearbox cross-section"></div><figcaption><b>Fig. 6</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
             <figure><div class="fig studio" data-file="images/cooling-loop.png"><img src="images/cooling-loop.png" alt="Motor and inverter cooling loop"></div><figcaption><b>Fig. 7</b> Motor and inverter cooling loop.</figcaption></figure>
           </div>
-        </div>
-      </div>
-      <div class="shot-set" id="shots-chassis">
-        <div><h4>Driver interface and chassis</h4></div>
-        <div class="gal">
-          <figure><div class="fig studio" data-file="images/chassis-frame.png"><img src="images/chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
-          <figure><div class="fig studio" data-file="images/steering-rack-cover.png"><img src="images/steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-accumulator">
@@ -463,6 +464,13 @@
           <figure><div class="fig studio" data-file="images/accumulator.png"><img src="images/accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
           <figure><div class="fig studio" data-file="images/inverter-enclosure.png"><img src="images/inverter-enclosure.png" alt="Inverter enclosure" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 10</b> Inverter enclosure.</figcaption></figure>
           <figure><div class="fig studio" data-file="images/primary-bracket.png"><img src="images/primary-bracket.png" alt="Primary bracket" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 11</b> Primary bracket.</figcaption></figure>
+        </div>
+      </div>
+      <div class="shot-set" id="shots-chassis">
+        <div><h4>Driver interface and chassis</h4></div>
+        <div class="gal">
+          <figure><div class="fig studio" data-file="images/chassis-frame.png"><img src="images/chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/steering-rack-cover.png"><img src="images/steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-suspension">
@@ -671,8 +679,19 @@
     // Subsystems exported for one side only: 'copy' adds a mirrored copy on the other side,
     // 'flip' moves the part to the other side instead.
     mirror: { suspension: 'copy' },
+    // Paint individual parts by name. A part matches when its name, or the name of a sub-assembly it
+    // sits in, contains one of the match strings (case, spaces, underscores and dots are ignored).
+    // The first matching rule wins; rules override looks. Open the browser console to see match counts.
+    paint: [
+      { match: ['tire, 16x7.5, 43075, Hoosier'],
+        color: '#1c1c1e', roughness: 0.85, metalness: 0 },          // tires: darkest gray
+      { match: ['chassis', 'seat', 'dashfront', 'dashback', 'pcm box', 'pcm box lid',
+                'switchbox main body', 'top cover', 'penthouse walls', 'secondary lid for window', 'vnbox',
+                'Steering_wheel_v5'],
+        color: '#2e2e31', roughness: 0.7, metalness: 0.1 }          // dark gray
+    ],
     flySeconds: 1.3,      // camera move time between stops
-    exposure: 1.0,
+    exposure: 0.8,        // overall brightness of the 3D view (lower = darker)
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
     steps: [
       { label:'Full car', focus:[], aero:'split',
@@ -693,18 +712,6 @@
           'Owned <b>bolted-joint FEA</b> for custom wheelhubs and uprights, plus GD&amp;T drawings and tolerance stackups.',
           'Restored the motor dynamometer and designed the gearbox mount, measuring <b>98% gearbox efficiency</b>.'
         ] },
-      { label:'Aerodynamics', focus:['aero'], aero:'full',
-        title:'Side wings',
-        bullets:[
-          'Led the <b>side wing</b> design, adding a flap and footplate for ground effect: <b>+176%</b> component downforce.',
-          'Integrated the package while protecting CoG and suspension clearances.'
-        ] },
-      { label:'Driver interface', focus:['di'], shots:'shots-chassis',
-        title:'Driver interface and chassis',
-        bullets:[
-          'Owned the <b>steering rack cover</b>: driver-interface ergonomics and protection at the front bulkhead.',
-          'Coordinated interfaces across subsystems to keep the chassis build on the master schedule.'
-        ] },
       { label:'Accumulator', focus:['accumulator'], shots:'shots-accumulator',
         title:'Inverter box and battery ancillaries',
         bullets:[
@@ -712,11 +719,23 @@
           'Packaged the <b>battery ancillaries box</b> within tight volume and thermal constraints.',
           'Conceptualized a <b>blind-fastening mount</b> so the module slides in and out for service.'
         ] },
+      { label:'Driver interface', focus:['di'], shots:'shots-chassis',
+        title:'Driver interface and chassis',
+        bullets:[
+          'Owned the <b>steering rack cover</b>: driver-interface ergonomics and protection at the front bulkhead.',
+          'Coordinated interfaces across subsystems to keep the chassis build on the master schedule.'
+        ] },
       { label:'Suspension', focus:['suspension'], shots:'shots-suspension',
         title:'Tie-rod linkage',
         bullets:[
           'Designed the <b>tie-rod linkage</b>, resolving steering geometry against upright and chassis hardpoints.',
           'Coordinated the linkage with the in-wheel drivetrain and brakes on both axles.'
+        ] },
+      { label:'Aerodynamics', focus:['aero'], aero:'full',
+        title:'Side wings',
+        bullets:[
+          'Led the <b>side wing</b> design, adding a flap and footplate for ground effect: <b>+176%</b> component downforce.',
+          'Integrated the package while protecting CoG and suspension clearances.'
         ] }
     ]
   };
@@ -750,11 +769,11 @@
     });
     return pdfLib;
   }
-  function renderPdf(url, canvas, cssWidth){
+  function renderPdf(url, canvas, cssWidth, pageNum){
     return loadPdfjs().then(function(lib){
       if(!pdfDocs[url]) pdfDocs[url] = lib.getDocument(url).promise;
       return pdfDocs[url];
-    }).then(function(doc){ return doc.getPage(1); }).then(function(page){
+    }).then(function(doc){ return doc.getPage(Math.min(Math.max(1, pageNum || 1), doc.numPages)); }).then(function(page){
       var v1 = page.getViewport({ scale: 1 });
       var vp = page.getViewport({ scale: cssWidth * Math.min(window.devicePixelRatio || 1, 2) / v1.width });
       canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
@@ -765,7 +784,7 @@
   function drawSheet(figEl){
     if(figEl._drawn) return; figEl._drawn = true;
     var box = figEl.querySelector('.fig'), cv = box.querySelector('canvas');
-    renderPdf(figEl.dataset.pdf, cv, Math.max(box.clientWidth, 320) * 1.5)
+    renderPdf(figEl.dataset.pdf, cv, Math.max(box.clientWidth, 320) * 1.5, +figEl.dataset.page || 1)
       .then(function(ratio){ box.style.aspectRatio = ratio; })
       .catch(function(){ markMissing(cv); });
   }
@@ -773,6 +792,24 @@
     var dio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ drawSheet(e.target); dio.unobserve(e.target); } }); }, { rootMargin: '800px 0px' });
     drawings.forEach(function(d){ dio.observe(d); });
   } else drawings.forEach(drawSheet);
+
+  /* ---------- subsystem sections: show while in view, hide before and after ----------
+     Applies to every .shot-set (and anything with data-reveal), so new subsystem sections get it too. */
+  (function(){
+    var els = [].slice.call(document.querySelectorAll('.shot-set, [data-reveal]'));
+    if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    els.forEach(function(el){
+      el.classList.add('reveal');
+      [].slice.call(el.querySelectorAll('figure')).forEach(function(f, i){ f.style.setProperty('--i', i); });
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('in', e.isIntersecting);
+        if(!e.isIntersecting) e.target.classList.toggle('above', e.boundingClientRect.top < 0);
+      });
+    }, { rootMargin: '-15% 0px -15% 0px' });   // visible while any part is in the middle 70% of the screen
+    els.forEach(function(el){ io.observe(el); });
+  })();
 
   /* ---------- lightbox: click a figure, drawing or card thumbnail to enlarge ---------- */
   (function(){
@@ -799,7 +836,7 @@
       if(fig.classList.contains('drawing')){
         var cv = document.createElement('canvas');
         open(cv, captionOf(fig));
-        renderPdf(fig.dataset.pdf, cv, Math.min(1600, window.innerWidth * 0.94));
+        renderPdf(fig.dataset.pdf, cv, Math.min(1600, window.innerWidth * 0.94), +fig.dataset.page || 1);
       } else {
         var img = f.querySelector('img'); if(!img) return;
         open('<img src="' + img.currentSrc + '" alt="' + (img.alt || '').replace(/"/g, '&quot;') + '">', captionOf(fig));
@@ -888,6 +925,18 @@
   const clipPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
   let aeroMode = S.split.start, lat = new THREE.Vector3(1,0,0), lon = new THREE.Vector3(0,0,1), carRadius = 1;
 
+  /* ---------- paint rules: match parts by exported name ---------- */
+  const norm = t => String(t || '').toLowerCase().replace(/[\s_.:\/\[\]-]+/g, '');
+  const paintRules = (S.paint || []).map(r => {
+    const { match, ...props } = r;
+    return { keys: [].concat(match).map(norm).filter(Boolean), props, hits: 0 };
+  });
+  function paintRuleFor(mesh, root){
+    const names = [];
+    for (let n = mesh; n; n = n.parent) { names.push(norm(n.name)); if (n === root) break; }
+    return paintRules.findIndex(r => r.keys.some(key => names.some(nm => nm.includes(key))));
+  }
+
   function setStatus(t){ statusEl.textContent = t; statusEl.classList.toggle('gone', !t); }
 
   /* ---------- load the subsystem files ---------- */
@@ -912,11 +961,16 @@
       () => urls.length > 1 ? tryLoad(k, urls.slice(1), ok, fail) : fail());
     Promise.all(keys.map(k => new Promise(res => tryLoad(k, [S.files[k]].concat(S.lfsBase ? [S.lfsBase + S.files[k]] : []), g => {
       const look = S.looks && S.looks[k] ? new THREE.MeshPhysicalMaterial(S.looks[k]) : null;
+      const ruleMats = {};   // one material per rule per subsystem, so fades stay per subsystem
+      const ruleMat = i => ruleMats[i] || (ruleMats[i] = new THREE.MeshPhysicalMaterial(paintRules[i].props));
       const seen = new Set(), mats = [];
       g.scene.traverse(o => {
         if (!o.isMesh) return;
+        if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();   // replacement materials need normals to be lit
         o.material = look ? (Array.isArray(o.material) ? o.material.map(() => look) : look)
                           : (Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone());
+        const r = paintRuleFor(o, g.scene);
+        if (r !== -1) { paintRules[r].hits++; o.material = Array.isArray(o.material) ? o.material.map(() => ruleMat(r)) : ruleMat(r); }
         [].concat(o.material).forEach(m => {
           if (seen.has(m)) return; seen.add(m);
           if (k === S.split.file) m.side = THREE.DoubleSide;   // cut shells stay solid-looking
@@ -933,6 +987,7 @@
 
   function onLoaded(){
     if (!Object.keys(parts).length) { setStatus('Could not load ' + failed.join(', ')); return; }
+    paintRules.forEach(r => console.info('[REV12 paint] ' + r.keys.join(' | ') + ': ' + r.hits + ' parts'));
     orient();
     mirrorParts();
     Object.values(parts).forEach(p => p.groups.forEach(g => g.traverse(o => { if (o.isMesh) p.meshes.push({ mesh: o, orig: o.material }); })));
