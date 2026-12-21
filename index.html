@@ -15,23 +15,23 @@
   1. YOUR WRITING: dashed red boxes marked class="slot". Replace the text, then delete class="slot".
        - Hero intro        (search: HERO INTRO)
        - About paragraphs  (search: ABOUT SLOT)
-  2. IMAGES are PNGs in the same folder as this file (repo root). A missing file is hidden, or shows
-     a labelled box when SHOW_MISSING_IMAGES = true.
+  2. IMAGES are PNGs in the images/ folder. A missing file is hidden, or shows a labelled box
+     when SHOW_MISSING_IMAGES = true.
        In use:    rev11-aero, spacex, relativity, full package.7, SW_full, RW, front wing interwing,
                   drs-streamlines, drs-cad, drs-finalassy
        CAD renders with empty transparent margins are cropped on the page with class="crop"
        (width/left/top on the img). Re-export a render? Update those three numbers or drop the crop.
-       Still needed for REV12 (PNG is fine):
-                  rev12-full.png  (or a .glb model, see STAGE below)
+       REV12 screenshots (show up automatically once added to images/):
                   gearbox-section.png, wheelhub-fea.png, upright-fea.png, cooling-loop.png,
                   wheelhub-drawing.png + .pdf, upright-drawing.png + .pdf,
                   chassis-frame.png, steering-rack-cover.png,
                   accumulator.png, inverter-enclosure.png, primary-bracket.png,
                   suspension.png, steering-angle-sensor.png
      Missing screenshots are hidden. Set SHOW_MISSING_IMAGES = true (bottom of file) to see what's still needed.
-  3. REV12 SCROLL VIEWER: every tunable is in the STAGE object near the bottom of this file.
-     A .glb model only loads when the site is served (GitHub Pages, or `python3 -m http.server` locally),
-     not when index.html is opened by double-clicking. Images work either way.
+  3. REV12 3D VIEWER: aero_top.glb, drivetrain_top.glb, di_top.glb, accum_top.glb, sus_top.glb sit next
+     to this file (not in images/). Every tunable is in the STAGE object near the bottom.
+     The model only loads when the site is served (GitHub Pages, or `python3 -m http.server`
+     locally), not when index.html is opened by double-clicking.
   ==================================================================
 -->
 
@@ -182,16 +182,10 @@
   .stage-pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));padding:10px 0 18px;display:flex;flex-direction:column}
   .viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--studio);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
   .viewport.dragging{cursor:grabbing}
-  .layer{position:absolute;inset:0;transition:opacity .7s ease}
-  .layer img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:50% 50%;will-change:transform;pointer-events:none;
-             transition:transform 1.25s cubic-bezier(.65,0,.2,1)}
-  .viewport.dragging .layer img,.layer.instant img{transition:none}
-  .layer.detail{opacity:0;pointer-events:none;background:var(--studio)}
-  .layer.detail.show{opacity:1;transition-delay:.9s}
-  .layer model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
-  .base-missing{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;
-                color:#7c7b74;font-size:.76rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-  .viewport.no-base .base-missing{display:flex}
+  .viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:2;pointer-events:none;
+          color:#7c7b74;font-size:.76rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;transition:opacity .5s}
+  .status.gone{opacity:0}
   .chips{position:absolute;left:16px;top:16px;right:150px;display:flex;flex-wrap:wrap;gap:4px;z-index:3}
   .chips button{font:inherit;font-size:.7rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:8px 12px;border:0;cursor:pointer;
                 background:rgba(14,14,13,.78);color:#a9a8a1;backdrop-filter:blur(8px);transition:background .2s,color .2s}
@@ -201,7 +195,7 @@
   .tools button{min-width:34px;height:34px;padding:0 10px;border:0;cursor:pointer;background:rgba(14,14,13,.78);color:#fff;
                 font:500 .95rem/1 "Jost",sans-serif;backdrop-filter:blur(8px);transition:background .2s}
   .tools button:hover{background:var(--red)}
-  .tools button.reset{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase}
+  .tools button.reset,.tools button.mode{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase}
   .card{position:absolute;left:16px;bottom:28px;width:min(450px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;z-index:3;
         background:rgba(14,14,13,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
         padding:20px 22px 22px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -298,7 +292,7 @@
     </div>
 
     <figure class="hero-car">
-      <div class="fig shade" data-file="rev11-aero.png"><img src="rev11-aero.png" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026. I led its aero package.</span></div>
+      <div class="fig shade" data-file="images/rev11-aero.png"><img src="images/rev11-aero.png" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026. I led its aero package.</span></div>
     </figure>
 
     <div class="results">
@@ -344,7 +338,7 @@
     </div>
 
     <article class="job" id="spacex">
-      <div class="fig wide" data-file="spacex.png"><img src="spacex.png" width="2951" height="3940" alt="Starship booster on the launch tower at Starbase" style="object-position:50% 30%" onerror="this.parentNode.classList.add('missing')"></div>
+      <div class="fig wide" data-file="images/spacex.png"><img src="images/spacex.png" width="2951" height="3940" alt="Starship booster on the launch tower at Starbase" style="object-position:50% 30%" onerror="this.parentNode.classList.add('missing')"></div>
       <div>
         <p class="label" style="margin-bottom:12px">Starbase, TX</p>
         <h3>SpaceX</h3>
@@ -353,7 +347,7 @@
     </article>
 
     <article class="job" id="relativity">
-      <div class="fig tall" data-file="relativity.png"><img src="relativity.png" width="918" height="1285" alt="Propulsion hardware in a Relativity Space production bay" style="object-position:50% 40%" onerror="this.parentNode.classList.add('missing')"></div>
+      <div class="fig tall" data-file="images/relativity.png"><img src="images/relativity.png" width="918" height="1285" alt="Propulsion hardware in a Relativity Space production bay" style="object-position:50% 40%" onerror="this.parentNode.classList.add('missing')"></div>
       <div>
         <p class="label" style="margin-bottom:12px">Long Beach, CA<span style="margin:0 .7em;opacity:.6">/</span>May&ndash;Aug 2026</p>
         <h3>Relativity Space</h3>
@@ -396,19 +390,16 @@
 
   <div class="stage-wrap" id="stageWrap">
     <div class="stage-pin wrap">
-      <div class="viewport" id="viewport" aria-label="REV12 CAD viewer. Drag to pan.">
-        <div class="layer base" id="baseLayer">
-          <img id="baseImg" alt="REV12 full car CAD">
-          <div class="base-missing" id="baseMissing"></div>
-        </div>
-        <div class="layer detail" id="detailLayer"><img id="detailImg" alt=""></div>
+      <div class="viewport" id="viewport" aria-label="REV12 3D model. Drag to rotate, right-drag to pan.">
+        <p class="status" id="status"></p>
         <div class="chips" id="chips"></div>
         <div class="tools">
           <button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
           <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="mode" id="aeroMode">Aero: split</button>
           <button type="button" class="reset" id="zoomReset">Reset</button>
         </div>
-        <p class="hint">Drag to pan</p>
+        <p class="hint">Drag to rotate, right-drag to pan</p>
         <div class="progress"><i id="progress"></i></div>
       </div>
       <div class="cards" id="cards"></div>
@@ -420,34 +411,34 @@
       <div class="shot-set" id="shots-drivetrain">
         <div><h4>Drivetrain</h4><p>Gearbox, FEA, drawings, and cooling.</p></div>
         <div class="gal">
-          <figure class="wide"><div class="fig studio" data-file="gearbox-section.png"><img src="gearbox-section.png" alt="Planetary gearbox cross-section" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 1</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
-          <figure><div class="fig" data-file="wheelhub-fea.png"><img src="wheelhub-fea.png" alt="Wheelhub bolted-joint FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 2</b> Wheelhub bolted-joint FEA.</figcaption></figure>
-          <figure><div class="fig" data-file="upright-fea.png"><img src="upright-fea.png" alt="Upright bearing and bolt load FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 3</b> Upright bearing and bolt load FEA.</figcaption></figure>
-          <figure><div class="fig paper contain sheet" data-file="wheelhub-drawing.png"><img src="wheelhub-drawing.png" alt="Wheelhub GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 4</b> Wheelhub drawing. <a href="wheelhub-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-          <figure><div class="fig paper contain sheet" data-file="upright-drawing.png"><img src="upright-drawing.png" alt="Upright GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 5</b> Upright drawing. <a href="upright-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
-          <figure class="wide"><div class="fig studio" data-file="cooling-loop.png"><img src="cooling-loop.png" alt="Motor and inverter cooling loop" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 6</b> Motor and inverter cooling loop.</figcaption></figure>
+          <figure class="wide"><div class="fig studio" data-file="images/gearbox-section.png"><img src="images/gearbox-section.png" alt="Planetary gearbox cross-section" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 1</b> 1.5-stage planetary gearbox, section view.</figcaption></figure>
+          <figure><div class="fig" data-file="images/wheelhub-fea.png"><img src="images/wheelhub-fea.png" alt="Wheelhub bolted-joint FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 2</b> Wheelhub bolted-joint FEA.</figcaption></figure>
+          <figure><div class="fig" data-file="images/upright-fea.png"><img src="images/upright-fea.png" alt="Upright bearing and bolt load FEA" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 3</b> Upright bearing and bolt load FEA.</figcaption></figure>
+          <figure><div class="fig paper contain sheet" data-file="images/wheelhub-drawing.png"><img src="images/wheelhub-drawing.png" alt="Wheelhub GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 4</b> Wheelhub drawing. <a href="images/wheelhub-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+          <figure><div class="fig paper contain sheet" data-file="images/upright-drawing.png"><img src="images/upright-drawing.png" alt="Upright GD&amp;T drawing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 5</b> Upright drawing. <a href="images/upright-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></figcaption></figure>
+          <figure class="wide"><div class="fig studio" data-file="images/cooling-loop.png"><img src="images/cooling-loop.png" alt="Motor and inverter cooling loop" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 6</b> Motor and inverter cooling loop.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-chassis">
         <div><h4>Driver interface and chassis</h4></div>
         <div class="gal">
-          <figure><div class="fig studio" data-file="chassis-frame.png"><img src="chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
-          <figure><div class="fig studio" data-file="steering-rack-cover.png"><img src="steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/chassis-frame.png"><img src="images/chassis-frame.png" alt="Tube-frame chassis" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 7</b> Tube-frame chassis.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/steering-rack-cover.png"><img src="images/steering-rack-cover.png" alt="Steering rack cover" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 8</b> Steering rack cover.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-accumulator">
         <div><h4>Accumulator</h4></div>
         <div class="gal three">
-          <figure><div class="fig studio" data-file="accumulator.png"><img src="accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
-          <figure><div class="fig studio" data-file="inverter-enclosure.png"><img src="inverter-enclosure.png" alt="Inverter enclosure" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 10</b> Inverter enclosure.</figcaption></figure>
-          <figure><div class="fig studio" data-file="primary-bracket.png"><img src="primary-bracket.png" alt="Primary bracket" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 11</b> Primary bracket.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/accumulator.png"><img src="images/accumulator.png" alt="Accumulator assembly" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 9</b> Accumulator assembly.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/inverter-enclosure.png"><img src="images/inverter-enclosure.png" alt="Inverter enclosure" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 10</b> Inverter enclosure.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/primary-bracket.png"><img src="images/primary-bracket.png" alt="Primary bracket" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 11</b> Primary bracket.</figcaption></figure>
         </div>
       </div>
       <div class="shot-set" id="shots-suspension">
         <div><h4>Suspension</h4></div>
         <div class="gal">
-          <figure><div class="fig studio" data-file="suspension.png"><img src="suspension.png" alt="Tie-rod linkage" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 12</b> Tie-rod linkage.</figcaption></figure>
-          <figure><div class="fig studio" data-file="steering-angle-sensor.png"><img src="steering-angle-sensor.png" alt="Steering angle sensor mount" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 13</b> Steering angle sensor.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/suspension.png"><img src="images/suspension.png" alt="Tie-rod linkage" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 12</b> Tie-rod linkage.</figcaption></figure>
+          <figure><div class="fig studio" data-file="images/steering-angle-sensor.png"><img src="images/steering-angle-sensor.png" alt="Steering angle sensor mount" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Fig. 13</b> Steering angle sensor.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -479,15 +470,15 @@
           </div>
         </div>
         <figure>
-          <div class="fig studio" style="aspect-ratio:1.129" data-file="full package.7.png"><img class="crop" src="full%20package.7.png" width="1920" height="890" style="width:233.29%;left:-69.87%;top:-5.76%" alt="REV11 aero package, exploded view" onerror="this.parentNode.classList.add('missing')"></div>
+          <div class="fig studio" style="aspect-ratio:1.129" data-file="images/full package.7.png"><img class="crop" src="images/full%20package.7.png" width="1920" height="890" style="width:233.29%;left:-69.87%;top:-5.76%" alt="REV11 aero package, exploded view" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>Full package.</b> Rear wing lifted off the bodywork, side wings, and front wing.</figcaption>
         </figure>
       </div>
 
       <div class="jrow" style="grid-template-columns:1.597fr 1.202fr 2.088fr;margin-top:clamp(28px,4vw,48px)">
-        <figure><div class="fig studio" style="aspect-ratio:1.597" data-file="SW_full.png"><img class="crop" src="SW_full.png" width="1920" height="821" style="width:146.45%;left:-26.32%;top:0" alt="REV11 side wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Side wing.</figcaption></figure>
-        <figure><div class="fig studio" style="aspect-ratio:1.202" data-file="RW.png"><img class="crop" src="RW.png" width="1920" height="821" style="width:212.39%;left:-52.77%;top:0" alt="REV11 rear wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Rear wing.</figcaption></figure>
-        <figure><div class="fig studio" style="aspect-ratio:2.088" data-file="front wing interwing.png"><img class="crop" src="front%20wing%20interwing.png" width="7680" height="3521" style="width:104.53%;left:0;top:0" alt="REV11 front wing and interwing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Front wing and interwing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.597" data-file="images/SW_full.png"><img class="crop" src="images/SW_full.png" width="1920" height="821" style="width:146.45%;left:-26.32%;top:0" alt="REV11 side wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Side wing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.202" data-file="images/RW.png"><img class="crop" src="images/RW.png" width="1920" height="821" style="width:212.39%;left:-52.77%;top:0" alt="REV11 rear wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Rear wing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:2.088" data-file="images/front wing interwing.png"><img class="crop" src="images/front%20wing%20interwing.png" width="7680" height="3521" style="width:104.53%;left:0;top:0" alt="REV11 front wing and interwing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Front wing and interwing.</figcaption></figure>
       </div>
     </div>
 
@@ -512,7 +503,7 @@
           </ul>
         </div>
         <figure>
-          <div class="fig paper" style="aspect-ratio:2.154" data-file="drs-streamlines.png"><img src="drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
+          <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.png"><img src="images/drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>CFD.</b> Velocity streamlines over the car.</figcaption>
         </figure>
       </div>
@@ -528,8 +519,8 @@
           <p class="tags"><span>Pneumatics</span><span>Genetic algorithm</span><span>CFD</span><span>Linkage design</span></p>
         </div>
         <div class="jrow" style="grid-template-columns:1.473fr .75fr;margin-top:0">
-          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="drs-cad.png"><img src="drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
-          <figure><div class="fig" style="aspect-ratio:.75" data-file="drs-finalassy.png"><img src="drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
+          <figure><div class="fig studio" style="aspect-ratio:1.473" data-file="images/drs-cad.png"><img src="images/drs-cad.png" width="1522" height="1033" alt="DRS actuation and linkage CAD" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Actuator and linkage.</figcaption></figure>
+          <figure><div class="fig" style="aspect-ratio:.75" data-file="images/drs-finalassy.png"><img src="images/drs-finalassy.png" width="1086" height="1448" alt="DRS rear wing assembled on the car" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Final assembly.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -585,42 +576,59 @@
     window.addEventListener('scroll', upd, {passive:true}); upd();
   })();
 
-  /* =====================================================================
-     STAGE: every tunable for the REV12 scroll viewer lives here.
-
-     base.img    Full-car render. A big PNG or WebP (3000-4000 px wide) with a
-                 transparent background looks best on the light backdrop.
-     base.model  OPTIONAL. A .glb of the full car. When set, the viewer becomes a
-                 3D model visitors can orbit (drag) and pan (right-drag / two fingers),
-                 and each stop below moves the camera instead of zooming the image.
-     steps[]     One entry per scroll stop:
-        label, title, bullets   what the pop-up card says
-        shots                   id of the screenshot set further down ("See screenshots")
-        x, y, s                 IMAGE MODE: point to zoom to (percent across / down the
-                                image) and zoom factor (1 = whole car)
-        orbit, target, fov      3D MODE: camera for this stop, in model-viewer syntax,
-                                e.g. orbit:'35deg 70deg 1.6m', target:'0.6m 0.25m -0.7m'
-        img                     OPTIONAL close-up render for this subsystem. It fades in
-                                once the zoom lands and is pannable too.
-     ===================================================================== */
   /* Set to true to see a labelled box wherever an image is still missing.
      Leave false when publishing: missing screenshots are hidden instead. */
   var SHOW_MISSING_IMAGES = false;
 
+  /* =====================================================================
+     STAGE: every tunable for the REV12 3D viewer lives here.
+
+     files        One .glb per subsystem, all exported from the top-level assembly so they
+                  line up. Paths are relative to index.html.
+     split        The aero is cut along the car's centerline: one side shows it, the other is bare.
+                    file   which entry in files is the aero
+                    side   1 or -1: which half keeps the aero
+                    start  'split', 'full' or 'off' (visitors can change it with the Aero button)
+     orient       The page stands the car upright on its own ('auto' = the shortest dimension is
+                  height). If it comes out on its side, set up to 'x', 'y' or 'z'; if upside down,
+                  set flipUp to true. flipSide swaps which half shows the aero.
+     steps[]      One per scroll stop. The camera frames the focus subsystems automatically and
+                  fades the rest of the car to ghostOpacity.
+                    focus   keys from files ([] = whole car)
+                    yaw     OPTIONAL degrees around the car (0 = side view, 90 = end view)
+                    pitch   OPTIONAL degrees above the horizon
+                    zoom    OPTIONAL multiplier (1.5 = closer)
+                    aero    OPTIONAL 'split' | 'full' | 'off' for this stop (default: split.start)
+                    label, title, bullets, shots   the pop-up card
+     ===================================================================== */
   var STAGE = {
-    base: { img: 'rev12-full.png', model: '' },
+    files: {
+      aero:        'aero_top.glb',
+      drivetrain:  'drivetrain_top.glb',
+      di:          'di_top.glb',
+      accumulator: 'accum_top.glb',
+      suspension:  'sus_top.glb'
+    },
+    split:  { file: 'aero', side: 1, start: 'split' },
+    orient: { up: 'auto', flipUp: false, flipSide: false },
+    fov: 30,              // camera lens, degrees
+    defaultYaw: 62,       // full-car view: mostly from an end, so both halves of the split show
+    defaultPitch: 30,
+    fitMargin: 1.05,      // >1 leaves room around the framed subsystem
+    minFrame: 0.5,        // smallest view, as a fraction of the whole car, so small parts keep some context
+    ghostOpacity: 0.1,    // how visible the other subsystems stay at a subsystem stop
+    flySeconds: 1.3,      // camera move time between stops
+    exposure: 1.0,
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
-    fitPadding: 0.9,      // how much of the frame the image fills at zoom 1
-    maxZoom: 5,           // limit for the + button and pinch
     steps: [
-      { label:'Full car', x:50, y:50, s:1, orbit:'', target:'',
+      { label:'Full car', focus:[], aero:'split',
         title:'REV12 full CAD',
         bullets:[
           'First four-wheel-drive formula-style car the team has built in ten years.',
           'Led <b>packaging and integration across every subsystem</b>, cutting CoG height by <b>8%</b>.',
           'Owned timelines, supplier procurement, BOM, and engineering risk from concept to track.'
         ] },
-      { label:'Drivetrain', x:76, y:64, s:2.6, img:'', shots:'shots-drivetrain',
+      { label:'Drivetrain', focus:['drivetrain'], shots:'shots-drivetrain',
         title:'Modular in-wheel planetary gearboxes',
         bullets:[
           'Conceptualized a fully modular <b>1.5-stage planetary gearbox</b> for custom in-wheel packaging, with complete assembly and disassembly.',
@@ -628,26 +636,26 @@
           'Owned <b>bolted-joint FEA</b> for custom wheelhubs and uprights, plus GD&amp;T drawings and tolerance stackups.',
           'Restored the motor dynamometer and designed the gearbox mount, measuring <b>98% gearbox efficiency</b>.'
         ] },
-      { label:'Aerodynamics', x:24, y:42, s:2.2, img:'',
+      { label:'Aerodynamics', focus:['aero'], aero:'full',
         title:'Side wings',
         bullets:[
           'Led the <b>side wing</b> design, adding a flap and footplate for ground effect: <b>+176%</b> component downforce.',
           'Integrated the package while protecting CoG and suspension clearances.'
         ] },
-      { label:'Chassis', x:50, y:42, s:2.4, img:'', shots:'shots-chassis',
+      { label:'Driver interface', focus:['di'], shots:'shots-chassis',
         title:'Driver interface and chassis',
         bullets:[
           'Owned the <b>steering rack cover</b>: driver-interface ergonomics and protection at the front bulkhead.',
           'Coordinated interfaces across subsystems to keep the chassis build on the master schedule.'
         ] },
-      { label:'Accumulator', x:58, y:55, s:2.4, img:'', shots:'shots-accumulator',
+      { label:'Accumulator', focus:['accumulator'], shots:'shots-accumulator',
         title:'Inverter box and battery ancillaries',
         bullets:[
           'Packaged the <b>inverter box for &minus;35% mass</b>.',
           'Packaged the <b>battery ancillaries box</b> within tight volume and thermal constraints.',
           'Conceptualized a <b>blind-fastening mount</b> so the module slides in and out for service.'
         ] },
-      { label:'Suspension', x:30, y:66, s:2.6, img:'', shots:'shots-suspension',
+      { label:'Suspension', focus:['suspension'], shots:'shots-suspension',
         title:'Tie-rod linkage',
         bullets:[
           'Designed the <b>tie-rod linkage</b>, resolving steering geometry against upright and chassis hardpoints.',
@@ -655,184 +663,6 @@
         ] }
     ]
   };
-
-  (function(){
-    var vp = document.getElementById('viewport'), wrap = document.getElementById('stageWrap');
-    var pin = wrap.querySelector('.stage-pin'), chipsEl = document.getElementById('chips');
-    var cardsEl = document.getElementById('cards'), bar = document.getElementById('progress');
-    var baseLayer = document.getElementById('baseLayer'), detailLayer = document.getElementById('detailLayer');
-    var steps = STAGE.steps, n = steps.length, cur = -1, mv = null;
-    var chips = [], cards = [], detailOk = {};
-    var smallScreen = window.matchMedia('(max-width:760px)');
-
-    /* ---- one pannable image layer ---- */
-    function Pan(layer, img){ this.layer = layer; this.img = img; this.v = {cx:.5, cy:.5, s:1}; this.w0 = 0; this.h0 = 0; }
-    Pan.prototype.fit = function(){
-      var nw = this.img.naturalWidth, nh = this.img.naturalHeight;
-      if(!nw) return false;
-      var W = vp.clientWidth, H = vp.clientHeight, k = Math.min(W/nw, H/nh) * STAGE.fitPadding;
-      this.w0 = nw*k; this.h0 = nh*k;
-      var st = this.img.style;
-      st.width = this.w0+'px'; st.height = this.h0+'px'; st.marginLeft = (-this.w0/2)+'px'; st.marginTop = (-this.h0/2)+'px';
-      return true;
-    };
-    Pan.prototype.apply = function(){
-      if(!this.w0) return;
-      var v = this.v, W = vp.clientWidth, H = vp.clientHeight, sw = this.w0*v.s, sh = this.h0*v.s;
-      var tx = -(v.cx-.5)*sw, ty = -(v.cy-.5)*sh;
-      var mx = Math.max(0,(sw-W)/2), my = Math.max(0,(sh-H)/2);
-      tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty));
-      v.cx = .5 - tx/sw; v.cy = .5 - ty/sh;      // keep state in sync with the clamp
-      this.img.style.transform = 'translate('+tx+'px,'+ty+'px) scale('+v.s+')';
-    };
-    Pan.prototype.zoomAt = function(f, px, py){   // px,py: point in viewport px to hold still
-      var v = this.v, W = vp.clientWidth, H = vp.clientHeight;
-      var ns = Math.max(1, Math.min(STAGE.maxZoom, v.s*f));
-      var ax = v.cx + (px-W/2)/(this.w0*v.s), ay = v.cy + (py-H/2)/(this.h0*v.s);
-      v.cx = ax - (px-W/2)/(this.w0*ns); v.cy = ay - (py-H/2)/(this.h0*ns); v.s = ns;
-      this.apply();
-    };
-
-    var base = new Pan(baseLayer, document.getElementById('baseImg'));
-    var detail = new Pan(detailLayer, document.getElementById('detailImg'));
-    function active(){ return detailLayer.classList.contains('show') ? detail : base; }
-
-    /* ---- base: image or 3D model ---- */
-    if(STAGE.base.model){
-      base.img.remove();
-      var s = document.createElement('script');
-      s.type = 'module'; s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
-      document.head.appendChild(s);
-      mv = document.createElement('model-viewer');
-      mv.setAttribute('src', STAGE.base.model);
-      mv.setAttribute('camera-controls', '');
-      mv.setAttribute('disable-zoom', '');          // mouse wheel keeps scrolling the page
-      mv.setAttribute('touch-action', 'pan-y');
-      mv.setAttribute('interpolation-decay', '120');
-      mv.setAttribute('min-camera-orbit', 'auto auto 5%');   // let stops and + zoom in close
-      mv.setAttribute('min-field-of-view', '10deg');
-      mv.setAttribute('shadow-intensity', '0.8');
-      mv.setAttribute('environment-image', 'neutral');
-      mv.setAttribute('exposure', '1.05');
-      mv.setAttribute('alt', 'REV12 3D model');
-      baseLayer.insertBefore(mv, baseLayer.firstChild);
-      mv.addEventListener('error', function(){ noBase(STAGE.base.model); });
-    } else {
-      base.img.addEventListener('load', function(){ vp.classList.remove('no-base'); base.fit(); base.layer.classList.add('instant'); base.apply(); base.layer.offsetWidth; base.layer.classList.remove('instant'); });
-      base.img.addEventListener('error', function(){ noBase(STAGE.base.img); });
-      base.img.src = STAGE.base.img;
-    }
-    function noBase(file){ vp.classList.add('no-base'); document.getElementById('baseMissing').textContent = 'Add ' + file + ' (see STAGE in the page source)'; }
-
-    /* ---- preload optional close-ups so missing ones are skipped ---- */
-    steps.forEach(function(st, i){
-      if(!st.img) return;
-      var t = new Image(); t.onload = function(){ detailOk[i] = true; if(i === cur) go(i, true); }; t.src = st.img;
-    });
-
-    /* ---- build chips and cards ---- */
-    steps.forEach(function(st, i){
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = st.label;
-      b.addEventListener('click', function(){ scrollToStep(i); });
-      chipsEl.appendChild(b); chips.push(b);
-      var c = document.createElement('div'); c.className = 'card';
-      c.innerHTML = '<p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
-        + st.bullets.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>'
-        + (st.shots ? '<a class="bracket" href="#' + st.shots + '">See screenshots</a>' : '');
-      cardsEl.appendChild(c); cards.push(c);
-    });
-    function placeCards(){   // cards sit on the image on desktop, below it on phones
-      var target = smallScreen.matches ? cardsEl : vp;
-      cards.forEach(function(c){ if(c.parentNode !== target) target.appendChild(c); });
-    }
-    placeCards();
-    window.addEventListener('load', function(){
-      cards.forEach(function(c){ var a = c.querySelector('a[href^="#shots"]'); if(a){ var set = document.querySelector(a.getAttribute('href')); a.hidden = !set || set.hidden; } });
-    });
-    smallScreen.addEventListener ? smallScreen.addEventListener('change', placeCards) : smallScreen.addListener(placeCards);
-
-    /* ---- go to a stop ---- */
-    function go(i, force){
-      if(i === cur && !force) return;
-      cur = i; var st = steps[i];
-      chips.forEach(function(c,k){ c.classList.toggle('on', k===i); });
-      cards.forEach(function(c,k){ c.classList.toggle('on', k===i); });
-      if(mv){
-        mv.cameraTarget = st.target || 'auto auto auto';
-        mv.cameraOrbit = st.orbit || 'auto auto auto';
-        mv.fieldOfView = st.fov || 'auto';
-      } else {
-        base.v = {cx: st.x/100, cy: st.y/100, s: st.s}; base.apply();
-      }
-      if(st.img && detailOk[i]){
-        detail.img.onload = function(){ detail.fit(); detail.v = {cx:.5, cy:.5, s: st.detailZoom || 1}; detail.apply(); };
-        if(detail.img.getAttribute('src') !== st.img){ detail.img.src = st.img; } else { detail.img.onload(); }
-        detail.img.alt = st.title;
-        detailLayer.classList.add('show');
-      } else {
-        detailLayer.classList.remove('show');
-      }
-    }
-    function resetView(){ go(cur, true); }
-
-    /* ---- scroll drives the stops ---- */
-    function sizeWrap(){
-      wrap.style.height = (pin.offsetHeight + n * STAGE.scrollPerStep * window.innerHeight) + 'px';
-    }
-    function travel(){ return wrap.offsetHeight - pin.offsetHeight; }
-    function onScroll(){
-      var p = Math.max(0, Math.min(.9999, -wrap.getBoundingClientRect().top / travel()));
-      bar.style.width = (p*100) + '%';
-      go(Math.floor(p*n));
-    }
-    function scrollToStep(i){
-      var top = wrap.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({top: top + (i + .5)/n * travel(), behavior: 'smooth'});
-    }
-    sizeWrap(); onScroll();
-    window.addEventListener('scroll', function(){ requestAnimationFrame(onScroll); }, {passive:true});
-    window.addEventListener('resize', function(){ sizeWrap(); base.fit(); detail.fit(); base.apply(); detail.apply(); onScroll(); });
-
-    /* ---- drag to pan (image mode; the 3D viewer handles its own drag) ---- */
-    var drag = null;
-    vp.addEventListener('pointerdown', function(e){
-      if(e.target.closest('button,a,.card') || (mv && !detailLayer.classList.contains('show'))) return;
-      var L = active(); if(!L.w0) return;
-      drag = {x:e.clientX, y:e.clientY, cx:L.v.cx, cy:L.v.cy, L:L, id:e.pointerId};
-      vp.setPointerCapture(e.pointerId); vp.classList.add('dragging');
-    });
-    vp.addEventListener('pointermove', function(e){
-      if(!drag) return;
-      var L = drag.L;
-      L.v.cx = drag.cx - (e.clientX-drag.x)/(L.w0*L.v.s);
-      L.v.cy = drag.cy - (e.clientY-drag.y)/(L.h0*L.v.s);
-      L.apply();
-    });
-    function endDrag(){ if(!drag) return; drag = null; vp.classList.remove('dragging'); }
-    vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
-
-    /* ---- zoom: buttons, and trackpad pinch (ctrl + wheel) ---- */
-    function zoomBy(f){
-      if(mv && !detailLayer.classList.contains('show')){
-        var o = mv.getCameraOrbit();
-        mv.cameraOrbit = o.theta + 'rad ' + o.phi + 'rad ' + (o.radius / f) + 'm';
-        return;
-      }
-      var L = active(); if(L.w0) L.zoomAt(f, vp.clientWidth/2, vp.clientHeight/2);
-    }
-    document.getElementById('zoomIn').addEventListener('click', function(){ zoomBy(1.4); });
-    document.getElementById('zoomOut').addEventListener('click', function(){ zoomBy(1/1.4); });
-    document.getElementById('zoomReset').addEventListener('click', resetView);
-    vp.addEventListener('wheel', function(e){
-      if(!e.ctrlKey || (mv && !detailLayer.classList.contains('show'))) return;   // plain wheel scrolls the page
-      e.preventDefault();
-      var L = active(); if(!L.w0) return;
-      var r = vp.getBoundingClientRect();
-      vp.classList.add('dragging');
-      L.zoomAt(Math.exp(-e.deltaY*0.01), e.clientX - r.left, e.clientY - r.top);
-      clearTimeout(vp._t); vp._t = setTimeout(function(){ vp.classList.remove('dragging'); }, 120);
-    }, {passive:false});
-  })();
 
   /* missing images: show a labelled box, or hide the figure (and an empty screenshot set) */
   function markMissing(im){
@@ -850,6 +680,245 @@
     im.onerror = function(){ markMissing(im); };
     if(im.complete && im.naturalWidth === 0) markMissing(im);
   });
+</script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+  /* REV12 3D viewer. Settings live in STAGE above; nothing here needs editing. */
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+  import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+  const S = window.STAGE, steps = S.steps, n = steps.length;
+  const $ = id => document.getElementById(id);
+  const vp = $('viewport'), wrap = $('stageWrap'), pin = wrap.querySelector('.stage-pin');
+  const chipsEl = $('chips'), cardsEl = $('cards'), bar = $('progress'), statusEl = $('status'), aeroBtn = $('aeroMode');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smallScreen = matchMedia('(max-width:760px)');
+  let cur = -1, ready = false;
+
+  /* ---------- chips, cards, scroll ---------- */
+  const chips = [], cards = [];
+  steps.forEach((st, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = st.label;
+    b.addEventListener('click', () => scrollToStep(i)); chipsEl.appendChild(b); chips.push(b);
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
+      + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+      + (st.shots ? '<a class="bracket" href="#' + st.shots + '">See screenshots</a>' : '');
+    cardsEl.appendChild(c); cards.push(c);
+  });
+  function placeCards(){ const t = smallScreen.matches ? cardsEl : vp; cards.forEach(c => { if (c.parentNode !== t) t.appendChild(c); }); }
+  placeCards(); smallScreen.addEventListener('change', placeCards);
+  addEventListener('load', () => cards.forEach(c => {
+    const a = c.querySelector('a[href^="#shots"]'); if (!a) return;
+    const set = document.querySelector(a.getAttribute('href')); a.hidden = !set || set.hidden;
+  }));
+
+  function sizeWrap(){ wrap.style.height = (pin.offsetHeight + n * S.scrollPerStep * innerHeight) + 'px'; }
+  const travel = () => wrap.offsetHeight - pin.offsetHeight;
+  function onScroll(){
+    const p = Math.max(0, Math.min(.9999, -wrap.getBoundingClientRect().top / travel()));
+    bar.style.width = (p * 100) + '%';
+    go(Math.floor(p * n));
+  }
+  function scrollToStep(i){
+    const top = wrap.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (i + .5) / n * travel(), behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  /* ---------- three.js scene ---------- */
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = S.exposure;
+  renderer.localClippingEnabled = true;
+  vp.insertBefore(renderer.domElement, vp.firstChild);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.4); scene.add(keyLight);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x55554f, 0.7));
+
+  const camera = new THREE.PerspectiveCamera(S.fov, 1, 0.01, 1000);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableZoom = false;              // the mouse wheel keeps scrolling the page
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  renderer.domElement.style.touchAction = 'pan-y';   // vertical swipes still scroll on phones
+
+  const car = new THREE.Group(); scene.add(car);
+  const parts = {};                         // key -> { group, mats:[{m, op, tr, dw}], o, target }
+  const clipPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+  let aeroMode = S.split.start, lat = new THREE.Vector3(1,0,0), lon = new THREE.Vector3(0,0,1), carRadius = 1;
+
+  function setStatus(t){ statusEl.textContent = t; statusEl.classList.toggle('gone', !t); }
+
+  /* ---------- load the subsystem files ---------- */
+  const loader = new GLTFLoader();
+  const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+  loader.setDRACOLoader(draco); loader.setMeshoptDecoder(MeshoptDecoder);
+  const keys = Object.keys(S.files), failed = []; let loaded = 0;
+  setStatus('Loading 3D model');
+  if (location.protocol === 'file:') {
+    setStatus('Open this page from GitHub Pages or a local server to load the 3D model');
+  } else {
+    Promise.all(keys.map(k => new Promise(res => loader.load(S.files[k], g => {
+      const mats = [];
+      g.scene.traverse(o => {
+        if (!o.isMesh) return;
+        o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone();
+        [].concat(o.material).forEach(m => {
+          if (k === S.split.file) m.side = THREE.DoubleSide;   // cut shells stay solid-looking
+          mats.push({ m, op: m.opacity, tr: m.transparent, dw: m.depthWrite });
+        });
+      });
+      parts[k] = { group: g.scene, mats, o: 1, target: 1 };
+      car.add(g.scene);
+      setStatus('Loading 3D model ' + (++loaded) + ' / ' + keys.length); res();
+    }, undefined, () => { failed.push(S.files[k]); res(); })))).then(onLoaded);
+  }
+
+  function onLoaded(){
+    if (!Object.keys(parts).length) { setStatus('Could not load ' + failed.join(', ')); return; }
+    orient();
+    applyAero();
+    ready = true;
+    setStatus(failed.length ? 'Missing: ' + failed.join(', ') : '');
+    if (failed.length) setTimeout(() => setStatus(''), 6000);
+    const i = cur; cur = -1; go(Math.max(0, i), true);
+    resize(); start();
+  }
+
+  /* Stand the car upright, put it on the ground at the origin, and find its length and width */
+  function orient(){
+    car.updateMatrixWorld(true);
+    let box = new THREE.Box3().setFromObject(car), size = box.getSize(new THREE.Vector3());
+    let up = S.orient.up;
+    if (up === 'auto') up = ['x','y','z'].sort((a,b) => size[a] - size[b])[0];   // a car is lowest in height
+    const flip = S.orient.flipUp ? -1 : 1;
+    if (up === 'z') car.rotation.x = -Math.PI/2 * flip;
+    else if (up === 'x') car.rotation.z = Math.PI/2 * flip;
+    else if (flip < 0) car.rotation.x = Math.PI;
+    car.updateMatrixWorld(true);
+    box = new THREE.Box3().setFromObject(car); const c = box.getCenter(new THREE.Vector3());
+    car.position.set(-c.x, -box.min.y, -c.z); car.updateMatrixWorld(true);
+    box = new THREE.Box3().setFromObject(car); size = box.getSize(new THREE.Vector3());
+    const latAxis = size.x < size.z ? 'x' : 'z';                                     // width < length
+    lat = latAxis === 'x' ? new THREE.Vector3(1,0,0) : new THREE.Vector3(0,0,1);
+    lon = latAxis === 'x' ? new THREE.Vector3(0,0,1) : new THREE.Vector3(1,0,0);
+    clipPlane.normal.copy(lat).multiplyScalar(S.split.side * (S.orient.flipSide ? -1 : 1));
+    clipPlane.constant = 0;
+    carRadius = size.length() / 2;
+    camera.near = carRadius / 200; camera.far = carRadius * 60; camera.updateProjectionMatrix();
+    keyLight.position.set(carRadius * 2, carRadius * 3, carRadius * 1.5);
+  }
+
+  function applyAero(){
+    const a = parts[S.split.file]; aeroBtn.textContent = { split:'Aero: split', full:'Aero: on', off:'Aero: off' }[aeroMode];
+    if (!a) { aeroBtn.hidden = true; return; }
+    a.group.visible = aeroMode !== 'off';
+    a.mats.forEach(x => { x.m.clippingPlanes = aeroMode === 'split' ? [clipPlane] : []; x.m.needsUpdate = true; });
+  }
+  aeroBtn.addEventListener('click', () => {
+    aeroMode = { split:'full', full:'off', off:'split' }[aeroMode]; applyAero();
+  });
+
+  /* ---------- camera stops: framed automatically from each subsystem's bounding box ---------- */
+  const fly = { t: 1, p0: new THREE.Vector3(), p1: new THREE.Vector3(), q0: new THREE.Vector3(), q1: new THREE.Vector3() };
+  function stopFor(st){
+    const ks = (st.focus || []).filter(k => parts[k]);
+    const box = new THREE.Box3(); (ks.length ? ks : Object.keys(parts)).forEach(k => box.expandByObject(parts[k].group));
+    const center = box.getCenter(new THREE.Vector3());
+    const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, carRadius * S.minFrame);
+    let yaw = st.yaw;
+    if (yaw == null) {
+      const off = center.clone().setY(0);
+      yaw = off.length() > carRadius * 0.15
+        ? THREE.MathUtils.radToDeg(Math.atan2(off.dot(lon), off.dot(lat)))   // look at it from its own side of the car
+        : S.defaultYaw;
+    }
+    const pitch = THREE.MathUtils.degToRad(st.pitch != null ? st.pitch : S.defaultPitch), y = THREE.MathUtils.degToRad(yaw);
+    const dir = lat.clone().multiplyScalar(Math.cos(y)).add(lon.clone().multiplyScalar(Math.sin(y)))
+                  .multiplyScalar(Math.cos(pitch)).add(new THREE.Vector3(0, Math.sin(pitch), 0)).normalize();
+    const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf/2) * camera.aspect);
+    const dist = radius / Math.sin(Math.min(vf, hf) / 2) * S.fitMargin / (st.zoom || 1);
+    return { pos: center.clone().add(dir.multiplyScalar(dist)), target: center };
+  }
+  function flyTo(st, instant){
+    const s = stopFor(st);
+    fly.p0.copy(camera.position); fly.q0.copy(controls.target); fly.p1.copy(s.pos); fly.q1.copy(s.target);
+    fly.t = (instant || reduced) ? 1 : 0;
+    if (fly.t === 1) { camera.position.copy(s.pos); controls.target.copy(s.target); }
+  }
+  controls.addEventListener('start', () => { fly.t = 1; });   // the visitor takes over
+
+  function go(i, force){
+    if (i === cur && !force) return;
+    const first = cur === -1; cur = i; const st = steps[i];
+    chips.forEach((c,k) => c.classList.toggle('on', k === i));
+    cards.forEach((c,k) => c.classList.toggle('on', k === i));
+    if (!ready) return;
+    const focus = (st.focus || []).filter(k => parts[k]);
+    Object.keys(parts).forEach(k => { parts[k].target = !focus.length || focus.includes(k) ? 1 : S.ghostOpacity; });
+    aeroMode = st.aero || S.split.start; applyAero();   // each stop resets the aero view
+    flyTo(st, first);
+  }
+
+  /* ---------- zoom buttons ---------- */
+  function dolly(f){
+    fly.t = 1;
+    const off = camera.position.clone().sub(controls.target).multiplyScalar(f);
+    camera.position.copy(controls.target).add(off);
+  }
+  $('zoomIn').addEventListener('click', () => dolly(1/1.35));
+  $('zoomOut').addEventListener('click', () => dolly(1.35));
+  $('zoomReset').addEventListener('click', () => { if (cur >= 0) flyTo(steps[cur]); });
+
+  /* ---------- render loop (paused while the viewer is off screen) ---------- */
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  let running = false, onScreen = true, last = performance.now();
+  function frame(now){
+    if (!onScreen) { running = false; return; }
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (fly.t < 1) {
+      fly.t = Math.min(1, fly.t + dt / S.flySeconds); const e = ease(fly.t);
+      camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e);
+    }
+    Object.values(parts).forEach(p => {
+      if (Math.abs(p.o - p.target) < .002) { if (p.o === p.target) return; p.o = p.target; }
+      else p.o += (p.target - p.o) * Math.min(1, dt * 6);
+      const ghost = p.o < .999;
+      p.mats.forEach(x => {
+        const wantTr = ghost || x.tr;
+        if (x.m.transparent !== wantTr) { x.m.transparent = wantTr; x.m.needsUpdate = true; }
+        x.m.opacity = x.op * p.o; x.m.depthWrite = ghost ? p.o > .5 : x.dw;
+      });
+    });
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  function start(){ if (!running && ready) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  new IntersectionObserver(e => { onScreen = e[0].isIntersecting; if (onScreen) start(); }).observe(vp);
+
+  function resize(){
+    const w = vp.clientWidth, h = vp.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(() => { resize(); }).observe(vp);
+
+  sizeWrap(); onScroll();
+  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  addEventListener('resize', () => { sizeWrap(); onScroll(); });
 </script>
 </body>
 </html>
