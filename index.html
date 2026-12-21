@@ -216,6 +216,43 @@
   .twocol h3{margin-bottom:18px}
   .wide-fig{margin-top:clamp(40px,5vw,64px)}
   /* justified rows: column widths follow each image's aspect ratio, so heights match and nothing is cropped */
+
+  /* ---------- project index (quick access) ---------- */
+  .work-index{margin-top:clamp(8px,2vw,24px);border-top:1px solid var(--rule);padding-top:26px}
+  .tiles{display:grid;gap:14px;margin-top:18px}
+  .tiles.feat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiles.minor{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tile{position:relative;display:block;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--cream);aspect-ratio:4/3}
+  .tile.big{aspect-ratio:4/3.1;outline:1px solid transparent;transition:outline-color .2s}
+  .tile-img{position:absolute;inset:0}
+  .tile-img.studio{background:var(--studio)}
+  .tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .tile-img.studio img{object-fit:contain;padding:6%}
+  .tile-img.missing img{display:none}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,13,0) 28%,rgba(14,14,13,.82) 62%,rgba(14,14,13,.96) 100%);pointer-events:none}
+  .tile-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+  .tile.big .tile-text{padding:22px 24px}
+  .tile-kicker{font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#e2635c;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .tile-title{font-size:1rem;font-weight:500;line-height:1.05;text-transform:uppercase;letter-spacing:-.005em}
+  .tile.big .tile-title{font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:600;letter-spacing:-.02em}
+  .tile-sub{font-size:.9rem;color:var(--text);margin-top:2px;text-transform:none}
+  .tile-title::after{content:" \2192";color:var(--red);opacity:0;transition:opacity .2s}
+  .tile:hover .tile-img img,.tile:focus-visible .tile-img img{transform:scale(1.04)}
+  .tile:hover .tile-title::after,.tile:focus-visible .tile-title::after{opacity:1}
+  .tile.big:hover{outline-color:var(--red)}
+  @media (max-width:960px){ .tiles.minor{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:760px){ .tiles.feat{grid-template-columns:1fr} .tile.big{aspect-ratio:16/10} .tiles.minor{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+  /* ---------- other projects ---------- */
+  #projects .side-proj{padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+  #projects .side-proj+.side-proj{margin-top:clamp(56px,7vw,96px)}
+  #projects .side-proj h3{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:.95;letter-spacing:-.02em;color:var(--cream);text-transform:uppercase;margin:12px 0 22px}
+  #projects .side-proj .label span{margin:0 .7em;opacity:.6}
+  #projects .split{align-items:start}
+  #projects .jrow{margin-top:0}
+  #projects .jrow:has(> figure:only-child){max-width:440px}   /* a single portrait photo stays a sensible size */
+  #projects .nums.one{grid-template-columns:1fr}
+  #projects .side-lede{max-width:70ch;color:var(--text);margin-bottom:26px}
   .jrow{display:grid;gap:14px;margin-top:14px}
   .jrow .fig{width:100%}
 
@@ -361,6 +398,7 @@
   <div class="wrap">
     <a class="mark" href="#top">Ethan Liu</a>
     <div class="links" id="navlinks">
+      <a href="#work">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#racing">Racing</a>
       <a href="#awards">Awards</a>
@@ -397,7 +435,7 @@
             <span class="path">Previously Aerodynamics and Composites Lead, 2025&ndash;2026. On the team since 2024.</span></li>
         </ul>
         <div class="actions">
-          <a class="btn" href="#racing">See the work</a>
+          <a class="btn" href="#work">See the work</a>
           <a class="bracket" href="https://www.linkedin.com/in/ethan-yliu/" target="_blank" rel="noopener">LinkedIn</a>
           <span class="email">liuethan@engineering.upenn.edu</span>
         </div>
@@ -405,6 +443,50 @@
     </div>
     </div>
 
+    <div class="work-index" id="work">
+      <p class="label">Projects</p>
+      <!-- PROJECT TILES: each links to its section. Swap an image by changing its src. -->
+      <div class="tiles feat">
+      <a class="tile big" href="#rev12">
+        <span class="tile-img"><img src="images/rev12-render.png" alt="REV12 full car CAD render" loading="lazy" style="object-position:50% 45%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Mechanical Lead &middot; 2026&ndash;27</span><span class="tile-title">REV12</span><span class="tile-sub">First four-wheel-drive car in over a decade</span></span>
+      </a>
+      <a class="tile big" href="#rev11">
+        <span class="tile-img"><img src="images/rev11-aero.png" alt="REV11 on campus" loading="lazy" style="object-position:55% 70%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Aero and Composites Lead &middot; 2025&ndash;26</span><span class="tile-title">REV11 Aero</span><span class="tile-sub">98 lb of downforce at 30 mph, +39.7%</span></span>
+      </a>
+      <a class="tile big" href="#drs">
+        <span class="tile-img"><img src="images/drs-finalassy.png" alt="DRS rear wing on the car" loading="lazy" style="object-position:50% 40%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">First in team history &middot; 2024&ndash;25</span><span class="tile-title">REVX DRS</span><span class="tile-sub">40% less drag on the straights</span></span>
+      </a>
+      </div>
+      <div class="tiles minor">
+      <a class="tile" href="#dyno">
+        <span class="tile-img"><img src="images/dyno-photo.png" alt="Restored motor dynamometer" loading="lazy" style="object-position:50% 60%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Penn Electric Racing</span><span class="tile-title">Motor dyno</span></span>
+      </a>
+      <a class="tile" href="#shock-dyno">
+        <span class="tile-img studio"><img src="images/shock-dyno-cad.png" alt="Shock dynamometer CAD" loading="lazy" style="object-position:50% 50%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Penn Electric Racing</span><span class="tile-title">Shock dyno</span></span>
+      </a>
+      <a class="tile" href="#vine-robot">
+        <span class="tile-img"><img src="images/vine-robot.png" alt="Vine robot extension mechanism" loading="lazy" style="object-position:50% 40%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">UPenn ModLab</span><span class="tile-title">Vine robot</span></span>
+      </a>
+      <a class="tile" href="#vending">
+        <span class="tile-img"><img src="images/vending-machine.png" alt="Boba vending machine" loading="lazy" style="object-position:50% 45%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Product design</span><span class="tile-title">Vending machine</span></span>
+      </a>
+      <a class="tile" href="#stirling">
+        <span class="tile-img"><img src="images/stirling-engine.png" alt="Machined Stirling engine" loading="lazy" style="object-position:50% 50%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Machining</span><span class="tile-title">Stirling engine</span></span>
+      </a>
+      <a class="tile" href="#frc">
+        <span class="tile-img"><img src="images/frc-marmalade.png" alt="FRC robot Marmalade" loading="lazy" style="object-position:50% 55%" onerror="this.parentNode.classList.add('missing')"></span>
+        <span class="tile-text"><span class="tile-kicker">Founder and captain</span><span class="tile-title">FRC Team 9400</span></span>
+      </a>
+      </div>
+    </div>
 
     <div class="skills-block" id="skills">
       <p class="label">Skills</p>
@@ -639,6 +721,86 @@
   </div>
 </section>
 
+<!-- ======================= OTHER PROJECTS ======================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title big">Other projects</h2>
+    </div>
+    <article class="side-proj split" id="dyno" data-reveal>
+      <div>
+        <p class="label">Penn Electric Racing<span>/</span>Testing</p>
+        <h3>Motor dynamometer restoration</h3>
+        <ul class="bul">
+          <li>Restored a <b>5+ year old dyno</b> by remodeling the full assembly in SolidWorks.</li>
+          <li>Redesigned the <b>motor and gearbox mounting</b> so the car&rsquo;s gearbox fits the setup; a <b>tolerance stackup</b> sized the holes to keep the gearbox carrier and output shaft concentric.</li>
+          <li>Set up the motor controller and low-voltage systems, bled the rotor brakes, and integrated the cooling loop.</li>
+          <li>The dyno let the team wear in the gears and validate the gearbox and cooling-loop designs.</li>
+        </ul>
+        <div class="nums one"><div><b>98%</b><span>Gearbox efficiency measured on the dyno</span></div></div>
+      </div>
+      <div class="jrow"><figure><div class="fig studio" data-file="images/dyno-cad.png"><img src="images/dyno-cad.png" alt="Dynamometer CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Remodeled dyno with the new gearbox mount.</figcaption></figure><figure><div class="fig" data-file="images/dyno-photo.png"><img src="images/dyno-photo.png" alt="Restored dynamometer" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b> Restored dyno.</figcaption></figure></div>
+    </article>
+    <article class="side-proj split flip" id="shock-dyno" data-reveal>
+      <div>
+        <p class="label">Penn Electric Racing<span>/</span>Testing</p>
+        <h3>Shock dynamometer</h3>
+        <ul class="bul">
+          <li>Designing a shock dyno with one other person to measure our <b>damper curves</b>, and potentially their degradation over time.</li>
+          <li>Accommodates many shocks with an adjustable yet rigid <b>welded aluminum frame</b>, validated by FEA.</li>
+          <li>A <b>scotch-yoke mechanism</b> turns motor rotation into linear stroke; a tolerance stackup ensures nothing jams.</li>
+          <li>Force from a load cell read with about <b>1 lb of noise</b>; velocity from a linear potentiometer and the motor&rsquo;s resolver for redundancy.</li>
+        </ul>
+      </div>
+      <div class="jrow"><figure><div class="fig studio" data-file="images/shock-dyno-cad.png"><img src="images/shock-dyno-cad.png" alt="Shock dynamometer CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b> Welded aluminum frame and scotch yoke.</figcaption></figure><figure><div class="fig paper" data-file="images/shock-dyno-calibration.png"><img src="images/shock-dyno-calibration.png" alt="Load cell calibration plot" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Load cell calibration.</b> Weight against voltage, R&sup2; = 1.</figcaption></figure></div>
+    </article>
+    <article class="side-proj split" id="vine-robot" data-reveal>
+      <div>
+        <p class="label">UPenn ModLab<span>/</span>Research</p>
+        <h3>Vine robot</h3>
+        <ul class="bul">
+          <li>Designed the <b>extension and retraction mechanism</b> of a pneumatic &ldquo;snake-like&rdquo; robot.</li>
+          <li>Three rollers driven through gear trains by a DC motor; a <b>magnetic rotary encoder</b> gives precise control.</li>
+          <li><b>Silicone injection molds</b> around the rollers maximize sealing area.</li>
+          <li>ASA 3D-printed for rapid prototyping.</li>
+        </ul>
+      </div>
+      <div class="jrow"><figure><div class="fig" data-file="images/vine-robot.png"><img src="images/vine-robot.png" alt="Vine robot extension mechanism" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Prototype.</b> Roller-driven extension mechanism.</figcaption></figure></div>
+    </article>
+    <article class="side-proj split flip" id="vending" data-reveal>
+      <div>
+        <p class="label">Product design</p>
+        <h3>Boba vending machine casing</h3>
+        <ul class="bul">
+          <li>Sheet metal and 80/20 casing with a <b>built-in monitor display</b> and cooling vents.</li>
+          <li><b>Pop-in rivets</b> for easy installation and tamper-resistant fastening.</li>
+          <li>Designed within a <b>$600 budget</b>; vinyl-wrapped for a marble look.</li>
+        </ul>
+      </div>
+      <div class="jrow"><figure><div class="fig studio" data-file="images/vending-cad.png"><img src="images/vending-cad.png" alt="Vending machine casing CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b></figcaption></figure><figure><div class="fig" data-file="images/vending-machine.png"><img src="images/vending-machine.png" alt="Finished vending machine" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b></figcaption></figure></div>
+    </article>
+    <article class="side-proj split" id="stirling" data-reveal>
+      <div>
+        <p class="label">Personal project<span>/</span>Spring 2025</p>
+        <h3>Stirling engine</h3>
+        <ul class="bul">
+          <li>Designed and fabricated my own Stirling engine; the flywheel is styled after the Golden State Warriors logo.</li>
+          <li>Full assembly modeled in <b>SolidWorks</b>.</li>
+          <li>Most parts <b>machined on a mill or lathe</b> in Penn&rsquo;s machine shop from steel, aluminum, and brass stock.</li>
+        </ul>
+        <div class="nums one"><div><b>900 rpm</b><span>When heated</span></div></div>
+      </div>
+      <div class="jrow"><figure><div class="fig studio" data-file="images/stirling-cad.png"><img src="images/stirling-cad.png" alt="Stirling engine CAD" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>CAD.</b></figcaption></figure><figure><div class="fig" data-file="images/stirling-engine.png"><img src="images/stirling-engine.png" alt="Machined Stirling engine" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Built.</b></figcaption></figure></div>
+    </article>
+    <article class="side-proj" id="frc" data-reveal>
+      <p class="label">High school robotics<span>/</span>Santa Clara, CA</p>
+      <h3>FRC Team 9400</h3>
+      <p class="side-lede">I founded and captained FRC Team 9400, a community high school robotics team. Over two years I led the design, fabrication, and electrical of three robots, and I still mentor the team.</p>
+      <div class="jrow"><figure><div class="fig" data-file="images/frc-toaster.png"><img src="images/frc-toaster.png" alt="FRC robot Toaster" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Toaster, 2023.</b> First robot: a long elevator and compact wrist. Finalists at Capital City Classic. I hand-drilled every fastener hole.</figcaption></figure><figure><div class="fig" data-file="images/frc-marmalade.png"><img src="images/frc-marmalade.png" alt="FRC robot Marmalade" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Marmalade, 2024.</b> Our most successful robot: 6th at the Las Vegas Regional and the Rookie Inspiration award at Worlds.</figcaption></figure><figure><div class="fig" data-file="images/frc-philly-cream-cheese.png"><img src="images/frc-philly-cream-cheese.png" alt="FRC robot Philly Cream Cheese" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Philly Cream Cheese, 2024.</b> Our most impressive design: a sturdy intake and a pivoting shooter integrated into one robot.</figcaption></figure></div>
+    </article>
+  </div>
+</section>
+
 <!-- ======================= AWARDS ======================= -->
 <section id="awards">
   <div class="wrap">
@@ -802,7 +964,7 @@
         bullets:[
           'Packaged the <b>inverter box for &minus;35% mass</b>.',
           'Packaged the <b>battery ancillaries box</b> within tight volume and thermal constraints.',
-          'Conceptualized a <b>blind-fastening mount</b> so the module slides in and out for service.'
+          'Conceptualized a <b>blind-fastening mount</b> so the battery pack slides in and out for service.'
         ] },
       { label:'Driver interface', focus:['di'], shots:'shots-chassis', side:'wide', yaw:0, pitch:8,
         title:'Driver interface and chassis',
