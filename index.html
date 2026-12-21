@@ -236,6 +236,10 @@
         padding:26px 26px 28px;opacity:0;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
   .card.left{left:0;transform:translateX(-32px)}
   .card.right{right:0;transform:translateX(32px)}
+  .card.wide{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52%;transform:translateY(32px);
+             display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:0 clamp(24px,3vw,44px);align-items:start}
+  .card.wide .shots-grid{margin-top:0;padding-top:0;border-top:0}
+  .card.wide .shot .thumb{max-height:min(30vh,340px)}   /* keeps the bottom card short so the car has room */
   .card.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.35s}
   .card .meta{color:var(--red);margin-bottom:8px}
   .card h3{font-size:1.5rem;margin-bottom:16px;color:var(--cream)}
@@ -315,7 +319,7 @@
     .stage-pin{padding:8px 0 12px;gap:10px}
     .viewport{flex:0 0 50%}
     .cards{position:relative;inset:auto;flex:1;pointer-events:auto}
-    .card,.card.left,.card.right{left:0;right:0;bottom:0;width:auto;max-height:none;padding:18px 18px 20px;transform:translateY(12px);
+    .card,.card.left,.card.right,.card.wide{display:block;left:0;right:0;bottom:0;width:auto;max-height:none;padding:18px 18px 20px;transform:translateY(12px);
                                   backdrop-filter:none;background:var(--surface)}
     .card.on{transform:none}
     .chips{right:16px;top:auto;bottom:14px}
@@ -393,7 +397,7 @@
         <div><h4>Structural analysis</h4><ul><li><span><b>FEA</b> in Ansys Mechanical</span><span class="amt">3 yrs</span></li><li>Hand calcs: bolted joints, buckling, gear stress</li><li>Margins and load-path design</li></ul></div>
         <div><h4>Fluids and thermal</h4><ul><li><span><b>CFD</b> in Siemens Star-CCM+, Luminary</span><span class="amt">3 yrs</span></li><li>Thermal and cooling-loop modeling</li></ul></div>
         <div><h4>Programming and modeling</h4><ul><li>Object-oriented programming in Python</li><li>Spreadsheet models and engineering calculators</li><li>Scripted design sweeps and optimization</li></ul></div>
-        <div><h4>Testing</h4><ul><li>MTS testing</li><li>Instrumentation</li><li>Data analysis and visualization</li></ul></div>
+        <div><h4>Testing</h4><ul><li>Data analysis and visualization</li><li>Instrumentation</li><li>MTS testing</li></ul></div>
         <div><h4>Manufacturing</h4><ul><li><span>CNC mill and lathe</span><span class="amt">300+ hrs</span></li><li><span>Carbon fiber: wet layup, resin infusion</span><span class="amt">60+ parts</span></li><li>3D printing, laser cutting</li></ul></div>
       </div>
     </div>
@@ -429,7 +433,7 @@
           <li>Owned a <b>cartridge-valve failure investigation</b>, designing, releasing, and qualifying seal-install tooling for flight.</li>
           <li>Designed and released <b>two vibe fixtures</b> for gas filters to evaluate structure and performance under flight-like conditions.</li>
         </ul>
-        <p class="tags"><span>NX</span><span>Ansys Mechanical</span><span>Cryo testing</span><span>GN2 / GHe</span><span>Tooling</span></p>
+        <p class="tags"><span>NX</span><span>Ansys Mechanical</span><span>Dev testing</span><span>Tooling design</span></p>
       </div>
     </article>
   </div>
@@ -764,8 +768,10 @@
     flySeconds: 1.3,      // camera move time between stops
     exposure: 0.8,        // overall brightness of the 3D view (lower = darker)
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
+    /* step options: side 'left' | 'right' | 'wide' (card along the bottom, model above it),
+       cardWidth (side cards, e.g. 'min(860px,52%)'), yaw / pitch (degrees; yaw 0 = side view), zoom (>1 = closer) */
     steps: [
-      { label:'Full car', focus:[], aero:'split', zoom:1.06,
+      { label:'Full car', focus:[], aero:'split', yaw:34, pitch:22,
         title:'REV12 full CAD',
         bullets:[
           'First four-wheel-drive formula-style car the team has built in ten years.',
@@ -787,13 +793,13 @@
           'Packaged the <b>battery ancillaries box</b> within tight volume and thermal constraints.',
           'Conceptualized a <b>blind-fastening mount</b> so the module slides in and out for service.'
         ] },
-      { label:'Driver interface', focus:['di'], shots:'shots-chassis',
+      { label:'Driver interface', focus:['di'], shots:'shots-chassis', side:'wide', yaw:0, pitch:8,
         title:'Driver interface and chassis',
         bullets:[
           'Owned the <b>steering rack cover</b>: driver-interface ergonomics and protection at the front bulkhead.',
           'Coordinated interfaces across subsystems to keep the chassis build on the master schedule.'
         ] },
-      { label:'Suspension', focus:['suspension'], shots:'shots-suspension',
+      { label:'Suspension', focus:['suspension'], shots:'shots-suspension', cardWidth:'min(860px,52%)',
         title:'Tie-rod linkage',
         bullets:[
           'Designed the <b>tie-rod linkage</b>, resolving steering geometry against upright and chassis hardpoints.',
@@ -971,8 +977,9 @@
     const b = document.createElement('button'); b.type = 'button'; b.textContent = st.label;
     b.addEventListener('click', () => scrollToStep(i)); chipsEl.appendChild(b); chips.push(b);
     const c = document.createElement('div'); c.className = 'card ' + (st.side || (i % 2 ? 'right' : 'left'));
-    c.innerHTML = '<p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
-      + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+    if (st.cardWidth && st.side !== 'wide') c.style.width = st.cardWidth;
+    c.innerHTML = '<div class="card-text"><p class="meta">' + st.label + '</p><h3>' + st.title + '</h3><ul class="bul">'
+      + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul></div>'
       + (st.thumbs ? '<div class="thumbs">' + st.thumbs.map(t => '<button type="button" data-lb-src="' + t.src + '" data-lb-cap="' + t.cap
           + '"><img src="' + t.src + '" alt="" loading="lazy" onerror="this.parentNode.hidden=true"></button>').join('') + '</div>' : '')
       ;
@@ -1228,7 +1235,7 @@
     const pitch = THREE.MathUtils.degToRad(st.pitch != null ? st.pitch : S.defaultPitch), y = THREE.MathUtils.degToRad(yaw);
     const dir = lat.clone().multiplyScalar(Math.cos(y)).add(lon.clone().multiplyScalar(Math.sin(y)))
                   .multiplyScalar(Math.cos(pitch)).add(new THREE.Vector3(0, Math.sin(pitch), 0)).normalize();
-    const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf/2) * openAspect());
+    const vf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov)/2) * openHeight()), hf = 2 * Math.atan(Math.tan(vf/2) * openAspect());
     const carBox = new THREE.Box3(); Object.values(parts).forEach(p => p.groups.forEach(g => carBox.expandByObject(g)));
     const dist = Math.max(fitDistance(box, center, dir, vf, hf),
                           fitDistance(carBox, carBox.getCenter(new THREE.Vector3()), dir, vf, hf) * S.minFrame) * S.fitMargin / (st.zoom || 1);
@@ -1244,15 +1251,19 @@
 
   /* ---------- keep the model centered in the part of the viewer the card doesn't cover ---------- */
   let shift = 0, shiftTarget = 0;
+  let shiftY = 0, shiftYTarget = 0;
   function cardCover(){
-    const c = cards[cur];
-    if (!c || getComputedStyle(cardsEl).position !== 'absolute') return { px: 0, dir: 0 };   // phones: card sits below
-    return { px: c.offsetWidth + 16, dir: c.classList.contains('right') ? -1 : 1 };
+    const c = cards[cur], none = { px: 0, dir: 0, py: 0 };
+    if (!c || getComputedStyle(cardsEl).position !== 'absolute') return none;   // phones: card sits below
+    if (c.classList.contains('wide')) return { px: 0, dir: 0, py: c.offsetHeight + 34 + 16 };
+    return { px: c.offsetWidth + 16, dir: c.classList.contains('right') ? -1 : 1, py: 0 };
   }
-  const openAspect = () => (vp.clientWidth - cardCover().px) / Math.max(1, vp.clientHeight);
+  const openAspect = () => (vp.clientWidth - cardCover().px) / Math.max(1, vp.clientHeight - cardCover().py);
+  const openHeight = () => Math.max(.2, 1 - cardCover().py / Math.max(1, vp.clientHeight));
+  function setShiftTargets(){ const cc = cardCover(); shiftTarget = cc.dir * cc.px / 2; shiftYTarget = cc.py / 2; }
   function applyShift(){
     const w = vp.clientWidth, h = vp.clientHeight;
-    if (Math.abs(shift) < .5) camera.clearViewOffset(); else camera.setViewOffset(w, h, -shift, 0, w, h);
+    if (Math.abs(shift) < .5 && Math.abs(shiftY) < .5) camera.clearViewOffset(); else camera.setViewOffset(w, h, -shift, shiftY, w, h);
   }
 
   function go(i, force){
@@ -1265,8 +1276,8 @@
     const focus = (st.focus || []).filter(k => parts[k]);
     Object.keys(parts).forEach(k => { parts[k].target = !focus.length || focus.includes(k) ? 1 : S.ghost.opacity; });
     aeroMode = st.aero || S.split.start; applyAero();   // each stop resets the aero view
-    const cc = cardCover(); shiftTarget = cc.dir * cc.px / 2;
-    if (first || reduced) { shift = shiftTarget; applyShift(); }
+    setShiftTargets();
+    if (first || reduced) { shift = shiftTarget; shiftY = shiftYTarget; applyShift(); }
     flyTo(st, first);
   }
 
@@ -1307,7 +1318,9 @@
         x.m.opacity = x.op * p.o; x.m.depthWrite = fading ? false : x.dw;
       });
     });
-    if (Math.abs(shift - shiftTarget) > .5) { shift += (shiftTarget - shift) * Math.min(1, dt * 4); applyShift(); }
+    if (Math.abs(shift - shiftTarget) > .5 || Math.abs(shiftY - shiftYTarget) > .5) {
+      const k = Math.min(1, dt * 4); shift += (shiftTarget - shift) * k; shiftY += (shiftYTarget - shiftY) * k; applyShift();
+    }
     controls.update();
     renderer.render(scene, camera);
   }
@@ -1317,7 +1330,7 @@
   function resize(){
     const w = vp.clientWidth, h = vp.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const cc = cardCover(); shiftTarget = cc.dir * cc.px / 2; shift = shiftTarget; applyShift();
+    setShiftTargets(); shift = shiftTarget; shiftY = shiftYTarget; applyShift();
   }
   new ResizeObserver(() => { resize(); }).observe(vp);
 
