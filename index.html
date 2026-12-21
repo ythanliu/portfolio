@@ -190,6 +190,8 @@
   .project-head .role span{display:block;margin-top:14px;font-size:.78rem;font-weight:500;letter-spacing:.05em;color:var(--mute)}
   .nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--rule)}
   .nums div{padding:16px 14px 0 0}
+  .nums.top{margin:0 0 28px;border-top:0;border-bottom:1px solid var(--rule)}
+  .nums.top div{padding:0 14px 18px 0}
   .nums b{display:block;font-weight:500;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1;letter-spacing:-.03em;color:var(--red)}
   .nums span{display:block;margin-top:8px;font-size:.7rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);line-height:1.4}
   .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -242,6 +244,9 @@
   .card.wide .shot .thumb{max-height:min(30vh,340px)}   /* keeps the bottom card short so the car has room */
   .card.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.35s}
   .card .meta{color:var(--red);margin-bottom:8px}
+  .card .meta .mine{color:var(--cream)}
+  .card .meta .mine::before{content:'\00b7';margin:0 .6em;color:var(--mute)}
+  .project-head .role-desc{max-width:62ch;margin:18px 0 clamp(28px,4vw,56px);color:var(--mute);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55}
   .card h3{font-size:1.5rem;margin-bottom:16px;color:var(--cream)}
   .card .bul{font-size:.95rem;gap:10px}
   .card .card-lede{text-transform:uppercase;font-size:1.02rem;line-height:1.4;color:var(--text);margin:-4px 0 16px}
@@ -457,6 +462,7 @@
       <div class="project-head">
         <h2 class="big">REV12</h2>
         <p class="role">Mechanical Lead<span>2026&ndash;2027</span></p>
+        <p class="role-desc">Cradle-to-grave ownership of design, manufacturing, and validation: timelines, supplier procurement, BOM, and engineering risk.</p>
       </div>
     </div>
   </div>
@@ -542,10 +548,7 @@
       <div class="project-head">
         <h2 class="big">REV11</h2>
         <p class="role">Aerodynamics and Composites Lead<span>2025&ndash;2026</span></p>
-        <div class="bar">
-          <p class="lede">Full aero package. 98 lb of downforce at 30 mph, up 39.7% from the previous year.</p>
-          <p>Managed aero package design, manufacturing, and suspension integration on a timeline twice as aggressive as prior years.</p>
-        </div>
+        <p class="role-desc">Managed aero package design, manufacturing, and suspension integration on a timeline twice as aggressive as prior years.</p>
       </div>
       <figure class="project-photo">
         <div class="fig shade" data-file="images/rev11-aero.png"><img src="images/rev11-aero.png" width="1807" height="727" alt="Penn Electric Racing's REV11 car, number 70, on campus" onerror="this.parentNode.classList.add('missing')"><span class="over">REV11, 2025&ndash;2026</span></div>
@@ -553,6 +556,11 @@
 
       <div class="split">
         <div>
+          <div class="nums top">
+            <div><b>+39.7%</b><span>Downforce vs. previous year</span></div>
+            <div><b>5&times;</b><span>More CFD iterations</span></div>
+            <div><b>300+</b><span>CFD runs in the aero map</span></div>
+          </div>
           <ul class="bul">
             <li>Reworked the <b>CFD workflow in Siemens Star-CCM+</b> for higher-fidelity, finer-meshed simulations and <b>5&times; more iterations</b>.</li>
             <li>Achieved <b>98 lb of downforce at 30 mph</b> with minimal drag increase, <b>39.7% more</b> than the previous year.</li>
@@ -561,11 +569,6 @@
             <li>Manufactured and post-processed <b>25+ carbon fiber parts</b> by resin infusion and wet layup, at a sponsor and in house.</li>
             <li>Redesigned the <b>headrest</b> for better load paths and DFM: <b>19% lighter, 115% stiffer</b>.</li>
           </ul>
-          <div class="nums">
-            <div><b>+39.7%</b><span>Downforce vs. previous year</span></div>
-            <div><b>5&times;</b><span>More CFD iterations</span></div>
-            <div><b>300+</b><span>CFD runs in the aero map</span></div>
-          </div>
         </div>
         <figure>
           <div class="fig studio" style="aspect-ratio:1.129" data-file="images/full package.7.png"><img class="crop" src="images/full%20package.7.png" width="1920" height="890" style="width:233.29%;left:-69.87%;top:-5.76%" alt="REV11 aero package, exploded view" onerror="this.parentNode.classList.add('missing')"></div>
@@ -768,13 +771,12 @@
     scrollPerStep: 0.9,   // viewport heights of scrolling per stop
     /* step options: side 'left' | 'right' | 'wide' (card along the bottom, model above it),
        cardWidth (side cards, e.g. 'min(860px,52%)'), yaw / pitch (degrees; yaw 0 = side view), zoom (>1 = closer) */
-    /* each step: label, title, optional lede (uppercase line under the title), bullets, optional note (small line at the end) */
+    /* each step: label, owner (shown after the label; default 'My work'), title, optional lede (uppercase line under the title), bullets, optional note (small line at the end) */
     steps: [
-      { label:'Full car', focus:[], aero:'split', yaw:34, pitch:22,
+      { label:'Full car', owner:'My role', focus:[], aero:'split', yaw:34, pitch:22,
         title:'REV12 full CAD',
         lede:'The team&rsquo;s first four-wheel-drive car in ten years. CoG height down 8%.',
         bullets:[
-          'Cradle-to-grave ownership of <b>design, manufacturing, and validation</b>.',
           'Led <b>packaging and integration across every subsystem</b>, cutting CoG height by <b>8%</b>.',
           'Owned timelines, supplier procurement, BOM, and engineering risk from concept to track.'
         ],
@@ -979,7 +981,7 @@
     b.addEventListener('click', () => scrollToStep(i)); chipsEl.appendChild(b); chips.push(b);
     const c = document.createElement('div'); c.className = 'card ' + (st.side || (i % 2 ? 'right' : 'left'));
     if (st.cardWidth && st.side !== 'wide') c.style.width = st.cardWidth;
-    c.innerHTML = '<div class="card-text"><p class="meta">' + st.label + '</p><h3>' + st.title + '</h3>'
+    c.innerHTML = '<div class="card-text"><p class="meta">' + st.label + '<span class="mine">' + (st.owner || 'My work') + '</span></p><h3>' + st.title + '</h3>'
       + (st.lede ? '<p class="card-lede">' + st.lede + '</p>' : '') + '<ul class="bul">'
       + st.bullets.map(t => '<li>' + t + '</li>').join('') + '</ul>'
       + (st.note ? '<p class="card-note">' + st.note + '</p>' : '') + '</div>'
