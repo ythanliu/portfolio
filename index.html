@@ -18,7 +18,7 @@
   2. IMAGES are PNGs in the images/ folder. A missing file is hidden, or shows a labelled box
      when SHOW_MISSING_IMAGES = true.
        In use:    rev11-aero, spacex, relativity, full package.7, SW_full, RW, front wing interwing,
-                  drs-streamlines, drs-cad, drs-finalassy
+                  drs-streamlines, drs-cad, drs-finalassy, pneumatics-schematic
        CAD renders with empty transparent margins are cropped on the page with class="crop"
        (width/left/top on the img). Re-export a render? Update those three numbers or drop the crop.
        REV12 screenshots (show up automatically once added to images/):
@@ -488,36 +488,37 @@
         <p class="crumb">Aerodynamics and Composites Lead<span>/</span>2025&ndash;2026</p>
         <h2 class="big">REV11</h2>
         <div class="bar">
-          <p class="lede">Full aero package. 98 lb of downforce at 30 mph, up 39.7%.</p>
-          <p>Owned the aero package end to end: CFD-driven design, structural wing development, mold tooling, and on-track validation.</p>
+          <p class="lede">Full aero package. 98 lb of downforce at 30 mph, up 39.7% from the previous year.</p>
+          <p>Managed aero package design, manufacturing, and suspension integration on a timeline twice as aggressive as prior years.</p>
         </div>
       </div>
 
       <div class="split">
         <div>
           <ul class="bul">
-            <li>Generated an <b>aero map of 500+ CFD simulations</b> across pitch, roll, and yaw, reaching <b>98 lb of downforce at 30 mph</b> with minimal drag increase.</li>
-            <li>CFD <b>validated on track</b> with shock pots, pressure sensors, and tuft testing.</li>
-            <li>Designed wing structures <b>8&times; stiffer (&lt;5 mm deflection under 200 N)</b>, validated by compliance testing; owned mold tooling.</li>
-            <li>Manufactured <b>60+ carbon fiber parts</b> by resin infusion and wet layup; owned tooling design and post-processing.</li>
-            <li>Lofted rear wing to manage cockpit flow; 3-element front wing with tunable COP migration; vortex generators and whiskers to manage tire wakes.</li>
+            <li>Reworked the <b>CFD workflow in Siemens Star-CCM+</b> for higher-fidelity, finer-meshed simulations and <b>5&times; more iterations</b>.</li>
+            <li>Achieved <b>98 lb of downforce at 30 mph</b> with minimal drag increase, <b>39.7% more</b> than the previous year.</li>
+            <li>Created an <b>aero map of 300+ CFD simulations</b> characterizing performance across pitch, roll, and yaw.</li>
+            <li>Integrated new front wing, whisker, and side wing mounting that deflects <b>under 5 mm at 200 N</b>, verified in Ansys FEA.</li>
+            <li>Manufactured and post-processed <b>25+ carbon fiber parts</b> by resin infusion and wet layup, at a sponsor and in house.</li>
+            <li>Redesigned the <b>headrest</b> for better load paths and DFM: <b>19% lighter, 115% stiffer</b>.</li>
           </ul>
           <div class="nums">
-            <div><b>+39.7%</b><span>Downforce over REV10</span></div>
-            <div><b>500+</b><span>CFD runs in the aero map</span></div>
-            <div><b>8&times;</b><span>Wing stiffness</span></div>
+            <div><b>+39.7%</b><span>Downforce vs. previous year</span></div>
+            <div><b>5&times;</b><span>More CFD iterations</span></div>
+            <div><b>300+</b><span>CFD runs in the aero map</span></div>
           </div>
         </div>
         <figure>
           <div class="fig studio" style="aspect-ratio:1.129" data-file="images/full package.7.png"><img class="crop" src="images/full%20package.7.png" width="1920" height="890" style="width:233.29%;left:-69.87%;top:-5.76%" alt="REV11 aero package, exploded view" onerror="this.parentNode.classList.add('missing')"></div>
-          <figcaption><b>Full package.</b> Rear wing lifted off the bodywork, side wings, and front wing.</figcaption>
+          <figcaption><b>Full package.</b> 98 lb of downforce at 30 mph with minimal drag increase, 39.7% more than the previous year.</figcaption>
         </figure>
       </div>
 
       <div class="jrow" style="grid-template-columns:1.597fr 1.202fr 2.088fr;margin-top:clamp(28px,4vw,48px)">
-        <figure><div class="fig studio" style="aspect-ratio:1.597" data-file="images/SW_full.png"><img class="crop" src="images/SW_full.png" width="1920" height="821" style="width:146.45%;left:-26.32%;top:0" alt="REV11 side wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Side wing.</figcaption></figure>
-        <figure><div class="fig studio" style="aspect-ratio:1.202" data-file="images/RW.png"><img class="crop" src="images/RW.png" width="1920" height="821" style="width:212.39%;left:-52.77%;top:0" alt="REV11 rear wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Rear wing.</figcaption></figure>
-        <figure><div class="fig studio" style="aspect-ratio:2.088" data-file="images/front wing interwing.png"><img class="crop" src="images/front%20wing%20interwing.png" width="7680" height="3521" style="width:104.53%;left:0;top:0" alt="REV11 front wing and interwing" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Front wing and interwing.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.597" data-file="images/SW_full.png"><img class="crop" src="images/SW_full.png" width="1920" height="821" style="width:146.45%;left:-26.32%;top:0" alt="REV11 side wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Side wing.</b> Airfoil cascade and outwashing plate to reduce tire wake: downforce up 176%.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:1.202" data-file="images/RW.png"><img class="crop" src="images/RW.png" width="1920" height="821" style="width:212.39%;left:-52.77%;top:0" alt="REV11 rear wing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Rear wing.</b> Co-designed the new rear wing and main element mold: downforce up 13%, mass down 38%.</figcaption></figure>
+        <figure><div class="fig studio" style="aspect-ratio:2.088" data-file="images/front wing interwing.png"><img class="crop" src="images/front%20wing%20interwing.png" width="7680" height="3521" style="width:104.53%;left:0;top:0" alt="REV11 front wing and interwing" onerror="this.parentNode.classList.add('missing')"></div><figcaption><b>Front wing and interwing.</b> Reoptimized front wing and internal structure: compliance down 80%, downforce up 33%.</figcaption></figure>
       </div>
     </div>
 
@@ -557,10 +558,16 @@
         </div>
       </div>
 
-      <figure class="wide-fig">
+      <div class="jrow wide-fig" style="grid-template-columns:2.154fr 1.4fr">
+        <figure>
           <div class="fig paper" style="aspect-ratio:2.154" data-file="images/drs-streamlines.png"><img src="images/drs-streamlines.png" width="1596" height="741" alt="CFD streamlines over the car with DRS" onerror="this.parentNode.classList.add('missing')"></div>
           <figcaption><b>CFD.</b> Velocity streamlines over the car.</figcaption>
         </figure>
+        <figure>
+          <div class="fig paper contain" style="aspect-ratio:1.4" data-file="images/pneumatics-schematic.png"><img src="images/pneumatics-schematic.png" alt="DRS pneumatic system schematic"></div>
+          <figcaption><b>Pneumatics.</b> 800 psi loop: step-down regulators to 80 psi, purge valve, and 3000 psi burst disk.</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -738,10 +745,9 @@
           'Coordinated the linkage with the in-wheel drivetrain and brakes on both axles.'
         ] },
       { label:'Aerodynamics', focus:['aero'], aero:'full',
-        title:'Side wings',
+        title:'Side wings and radiator placement',
         bullets:[
-          'Led the <b>side wing</b> design, adding a flap and footplate for ground effect: <b>+176%</b> component downforce.',
-          'Integrated the package while protecting CoG and suspension clearances.'
+          'Conceptualized the <b>side wings</b> and determined <b>radiator placement</b> through CFD.'
         ] }
     ]
   };
