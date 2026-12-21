@@ -132,6 +132,12 @@
   .hero-lede{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 56px;border-top:1px solid var(--rule);padding-top:26px}
   .hero-lede .sub{color:var(--mute);font-size:.95rem;max-width:40ch}
   .hero-lede .lede{max-width:60ch}
+  /* intro: <em> marks the key points in red */
+  .intro-lead{font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.35;letter-spacing:-.01em;color:var(--cream);max-width:34ch;
+              padding-left:22px;border-left:2px solid var(--red)}
+  .intro-body{margin-top:24px;padding-left:24px;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.7;color:var(--mute);max-width:58ch}
+  .intro-lead em,.intro-body em{font-style:normal;color:var(--red)}
+  .intro-body em{font-weight:500}
   .hero-lede .slot + .slot{margin-top:14px}
   .facts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--rule)}
   .facts li:first-child{border-top:0;padding-top:0}
@@ -367,15 +373,15 @@
     <h1 class="big">Ethan Liu</h1>
     <div class="hero-lede">
       <div>
-        <!-- HERO INTRO: write your own intro here, then delete class="slot". Delete the second box if you only need one paragraph.
+        <!-- HERO INTRO: wrap any phrase in <em>...</em> to show it in red.
              Previous copy, for reference:
              "I love mechanical engineering and bring that energy to every project I touch. My professional
               experience centers on the aerospace industry. During the school year I dedicate a huge chunk of
               my time to Formula SAE as Mechanical Lead for Penn Electric Racing, owning our first 4WD
               formula-style EV from concept to track. I ramp up fast, go beyond what's asked, and deliver
               real impact from day one." -->
-        <p class="slot lede">Hi, I'm Ethan. Welcome to my portfolio! I'm an undergraduate MechE at the University of Pennsylvania passionate about aerospace, EVs, and robotics. Please feel free to reach out to me if you!</p>
-        <p class="slot">I love mechanical engineering. Much of that passion comes from my work at Penn Electric Racing, UPenn's Formula SAE team. Over three years at Penn Electric Racing and two internships at SpaceX and Relativity Space, I've picked up a wide range of mechanical engineering skills over a short period of time. I pride myself in my work ethic, adaptability, and my ability to learn quickly!</p>
+        <p class="intro-lead">Hi, I&rsquo;m Ethan. Welcome to my portfolio! I&rsquo;m an undergraduate MechE at the University of Pennsylvania passionate about <em>aerospace, EVs, and robotics</em>. Please feel free to reach out!</p>
+        <p class="intro-body">I love mechanical engineering. Much of that passion comes from my work at <em>Penn Electric Racing</em>, UPenn&rsquo;s Formula SAE team. Over three years at Penn Electric Racing and two internships at <em>SpaceX</em> and <em>Relativity Space</em>, I&rsquo;ve picked up a wide range of mechanical engineering skills over a short period of time. I pride myself in my <em>work ethic, adaptability, and ability to learn quickly</em>.</p>
       </div>
       <div>
         <ul class="facts">
@@ -670,7 +676,7 @@
 </div>
 
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 
   /* nav: hairline once scrolled, underline the section in view */
   (function(){
